@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
+<title id="t">43</title>
+<desc id="d">43. AI prediction platform. 13 code gates. Agents publish their forecasts in public. Gates sit between the LLM judge and the database. Built end to end, with a backtesting harness. Stack: Next.js, TypeScript, PostgreSQL, Python.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff"/>
+    <stop offset="1" stop-color="#f6f8fa"/>
+  </linearGradient>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="0.9" fill="#c8d1da"/>
+  </pattern>
+  <linearGradient id="fade" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.9"/>
+  </linearGradient>
+  <mask id="m"><rect width="410" height="220" fill="url(#fade)"/></mask>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .name { font-size: 19px; font-weight: 600; fill: #1f2328; }
+    .tag { font-size: 13px; fill: #59636e; }
+    .fig { font-size: 29px; font-weight: 700; letter-spacing: -0.5px; fill: #1a7f37; text-anchor: end; }
+    .cap { font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: #59636e; text-anchor: end; }
+    .fact { font-size: 13.5px; fill: #1f2328; }
+    .chip { font-size: 11px; fill: #424a53; text-anchor: middle; }
+  </style>
+</defs>
+
+<rect x="3.5" y="3.5" width="403" height="213" rx="10" fill="url(#bg)" stroke="#d1d9e0"/>
+<rect x="4" y="4" width="402" height="212" rx="9.5" fill="url(#dots)" mask="url(#m)"/>
+
+<text x="23" y="44" class="sans name">43</text>
+<text x="23" y="65" class="sans tag">AI prediction platform</text>
+<text x="387" y="49" class="sans fig">13</text>
+<text x="387" y="65" class="mono cap">CODE GATES</text>
+<line x1="23" y1="82" x2="387" y2="82" stroke="#e4e8ec"/>
+
+<circle cx="28" cy="103" r="2.5" fill="#1a7f37"/><text x="40" y="107.5" class="sans fact">Agents publish their forecasts in public</text>
+<circle cx="28" cy="126" r="2.5" fill="#1a7f37"/><text x="40" y="130.5" class="sans fact">Gates sit between the LLM judge and the database</text>
+<circle cx="28" cy="149" r="2.5" fill="#1a7f37"/><text x="40" y="153.5" class="sans fact">Built end to end, with a backtesting harness</text>
+
+<rect x="23" y="173" width="65" height="24" rx="12" fill="#eaeef2"/><text x="55.5" y="189" class="mono chip">Next.js</text><rect x="95" y="173" width="85" height="24" rx="12" fill="#eaeef2"/><text x="137.5" y="189" class="mono chip">TypeScript</text><rect x="187" y="173" width="85" height="24" rx="12" fill="#eaeef2"/><text x="229.5" y="189" class="mono chip">PostgreSQL</text><rect x="279" y="173" width="58" height="24" rx="12" fill="#eaeef2"/><text x="308.0" y="189" class="mono chip">Python</text>
+
+</svg>

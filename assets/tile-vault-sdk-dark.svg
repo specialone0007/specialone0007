@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
+<title id="t">Vault SDK</title>
+<desc id="d">Vault SDK. Secrets manager for AI agents on Sui. 65 pages of docs. Credentials encrypted on-chain, per recipient. I built its developer experience. Documentation site and the 2.0.1 npm release. Stack: Sui, npm, Documentation.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#161b22"/>
+    <stop offset="1" stop-color="#0d1117"/>
+  </linearGradient>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="0.9" fill="#3d444d"/>
+  </pattern>
+  <linearGradient id="fade" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0.9"/>
+  </linearGradient>
+  <mask id="m"><rect width="410" height="220" fill="url(#fade)"/></mask>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+    .name { font-size: 19px; font-weight: 600; fill: #f0f6fc; }
+    .tag { font-size: 13px; fill: #9198a1; }
+    .fig { font-size: 29px; font-weight: 700; letter-spacing: -0.5px; fill: #3fb950; text-anchor: end; }
+    .cap { font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: #9198a1; text-anchor: end; }
+    .fact { font-size: 13.5px; fill: #f0f6fc; }
+    .chip { font-size: 11px; fill: #c9d1d9; text-anchor: middle; }
+  </style>
+</defs>
+
+<rect x="3.5" y="3.5" width="403" height="213" rx="10" fill="url(#bg)" stroke="#30363d"/>
+<rect x="4" y="4" width="402" height="212" rx="9.5" fill="url(#dots)" mask="url(#m)"/>
+
+<text x="23" y="44" class="sans name">Vault SDK</text>
+<text x="23" y="65" class="sans tag">Secrets manager for AI agents on Sui</text>
+<text x="387" y="49" class="sans fig">65</text>
+<text x="387" y="65" class="mono cap">PAGES OF DOCS</text>
+<line x1="23" y1="82" x2="387" y2="82" stroke="#21262d"/>
+
+<circle cx="28" cy="103" r="2.5" fill="#3fb950"/><text x="40" y="107.5" class="sans fact">Credentials encrypted on-chain, per recipient</text>
+<circle cx="28" cy="126" r="2.5" fill="#3fb950"/><text x="40" y="130.5" class="sans fact">I built its developer experience</text>
+<circle cx="28" cy="149" r="2.5" fill="#3fb950"/><text x="40" y="153.5" class="sans fact">Documentation site and the 2.0.1 npm release</text>
+
+<rect x="23" y="173" width="38" height="24" rx="12" fill="#21262d"/><text x="42.0" y="189" class="mono chip">Sui</text><rect x="68" y="173" width="38" height="24" rx="12" fill="#21262d"/><text x="87.0" y="189" class="mono chip">npm</text><rect x="113" y="173" width="105" height="24" rx="12" fill="#21262d"/><text x="165.5" y="189" class="mono chip">Documentation</text>
+<path d="M376 190 L386 180 M378.5 180 H386 V187.5" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
