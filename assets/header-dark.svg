@@ -15,8 +15,7 @@
   </linearGradient>
   <mask id="m"><rect width="1280" height="440" fill="url(#fade)"/></mask>
   <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="132" y1="0" x2="1148" y2="0">
-    <stop offset="0" stop-color="#656c76"/>
-    <stop offset="0.6" stop-color="#656c76"/>
+    <stop offset="0" stop-color="#3fb950" stop-opacity="0.35"/>
     <stop offset="1" stop-color="#3fb950"/>
   </linearGradient>
   <style>
@@ -25,22 +24,78 @@
     .eyebrow { font-size: 31px; font-weight: 600; letter-spacing: 3px; fill: #3fb950; }
     .name { font-size: 88px; font-weight: 700; letter-spacing: -2px; fill: #f0f6fc; }
     .tag { font-size: 40px; font-weight: 400; fill: #9198a1; }
-    .step { font-size: 31px; fill: #9198a1; text-anchor: middle; }
-    .last { fill: #3fb950; font-weight: 600; }
-    .runner { animation: run 5s cubic-bezier(.45,0,.55,1) 3; }
-    .ring { transform-origin: 1148px 326px; animation: ring 5s ease-out 3; }
+    .step { font-size: 31px; text-anchor: middle; }
+    .flow * { animation: 8s ease-in-out .6s 3 both; }
+    .nd { --s0: #9198a1; --s1: #3fb950; --f0: #11161d; --f1: #11161d; stroke: #3fb950; fill: #11161d; stroke-width: 4; }
+    .lb { --s0: none; --s1: none; --f0: #9198a1; --f1: #d1d7e0; fill: #d1d7e0; }
+    .pr { --f1: #3fb950; fill: #3fb950; }
+    .lb.pr { font-weight: 600; }
+    .fb { transform-box: fill-box; transform-origin: center; }
+    .ic { fill: #3fb950; }
+    .a { animation-name: kA; }
+    .b { animation-name: kB; }
+    .c { animation-name: kC; }
+    .d { animation-name: kD; }
+    .e { animation-name: kE, pop; }
+    .run { opacity: 0; animation-name: run; }
+    .fill { transform-origin: 132px 326px; animation-name: fill; }
+    .dspin { transform-origin: 132px 326px; animation-name: dSpin; }
+    .play { animation-name: dPlay; }
+    .bar { transform-box: fill-box; transform-origin: 50% 100%; }
+    .b1 { animation-name: bar1; }
+    .b2 { animation-name: bar2; }
+    .b3 { animation-name: bar3; }
+    .gspin { transform-origin: 640px 326px; animation-name: gSpin; }
+    .core { animation-name: gCore; }
+    .card { transform-origin: 894px 326px; animation-name: tap; }
+    .wipe { transform-box: fill-box; transform-origin: 0 50%; }
+    .stripe { animation-name: stripe; }
+    .num { animation-name: num; }
+    .plus { font-size: 24px; font-weight: 600; text-anchor: middle; opacity: 0; animation-name: plus; }
+    .chk { stroke-dasharray: 37; animation-name: chk; }
+    .ring, .burst { transform-origin: 1148px 326px; opacity: 0; }
+    .ring { animation-name: ring; }
+    .burst { animation-name: burst; }
     @keyframes run {
-      0% { transform: translateX(0); opacity: 0; }
-      8% { opacity: 1; }
+      0%, 3% { transform: translateX(0); opacity: 0; }
+      5%, 9% { transform: translateX(0); opacity: 1; }
+      19%, 26% { transform: translateX(254px); }
+      36%, 45% { transform: translateX(508px); }
+      55%, 62% { transform: translateX(762px); }
       72% { transform: translateX(1016px); opacity: 1; }
-      80%, 100% { transform: translateX(1016px); opacity: 0; }
+      75%, 100% { transform: translateX(1016px); opacity: 0; }
     }
-    @keyframes ring {
-      0%, 70% { transform: scale(1); opacity: 0; }
-      74% { transform: scale(1); opacity: .55; }
-      100% { transform: scale(1.9); opacity: 0; }
+    @keyframes fill {
+      0% { transform: scaleX(1); opacity: 1; }
+      3% { transform: scaleX(1); opacity: 0; }
+      3.1% { transform: scaleX(0); opacity: 0; }
+      5%, 9% { transform: scaleX(0); opacity: 1; }
+      19%, 26% { transform: scaleX(.25); }
+      36%, 45% { transform: scaleX(.5); }
+      55%, 62% { transform: scaleX(.75); }
+      72%, 100% { transform: scaleX(1); opacity: 1; }
     }
-    @media (prefers-reduced-motion: reduce) { .runner, .ring { animation: none; opacity: 0; } }
+    @keyframes kA { 0% { stroke: var(--s1); fill: var(--f1); } 3%, 4% { stroke: var(--s0); fill: var(--f0); } 7%, 100% { stroke: var(--s1); fill: var(--f1); } }
+    @keyframes kB { 0% { stroke: var(--s1); fill: var(--f1); } 3%, 19% { stroke: var(--s0); fill: var(--f0); } 22%, 100% { stroke: var(--s1); fill: var(--f1); } }
+    @keyframes kC { 0% { stroke: var(--s1); fill: var(--f1); } 3%, 40% { stroke: var(--s0); fill: var(--f0); } 45%, 100% { stroke: var(--s1); fill: var(--f1); } }
+    @keyframes kD { 0% { stroke: var(--s1); fill: var(--f1); } 3%, 56% { stroke: var(--s0); fill: var(--f0); } 58.5%, 100% { stroke: var(--s1); fill: var(--f1); } }
+    @keyframes kE { 0% { stroke: var(--s1); fill: var(--f1); } 3%, 72% { stroke: var(--s0); fill: var(--f0); } 74%, 100% { stroke: var(--s1); fill: var(--f1); } }
+    @keyframes pop { 0%, 72% { transform: scale(1); } 74% { transform: scale(1.14); } 78%, 100% { transform: scale(1); } }
+    @keyframes dSpin { 0%, 3% { transform: rotate(0); } 9%, 100% { transform: rotate(108deg); } }
+    @keyframes dPlay { 0% { opacity: 1; transform: scale(1); } 3%, 5% { opacity: 0; transform: scale(.3); } 8%, 100% { opacity: 1; transform: scale(1); } }
+    @keyframes bar1 { 0% { transform: scaleY(1); opacity: 1; } 3% { transform: scaleY(1); opacity: 0; } 3.1%, 19% { transform: scaleY(0); opacity: 1; } 22%, 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes bar2 { 0% { transform: scaleY(1); opacity: 1; } 3% { transform: scaleY(1); opacity: 0; } 3.1%, 21% { transform: scaleY(0); opacity: 1; } 24%, 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes bar3 { 0% { transform: scaleY(1); opacity: 1; } 3% { transform: scaleY(1); opacity: 0; } 3.1%, 23% { transform: scaleY(0); opacity: 1; } 26%, 100% { transform: scaleY(1); opacity: 1; } }
+    @keyframes gSpin { 0%, 37% { transform: rotate(0); } 45%, 100% { transform: rotate(90deg); } }
+    @keyframes gCore { 0% { opacity: 1; transform: scale(1); } 3%, 41% { opacity: 0; transform: scale(0); } 45%, 100% { opacity: 1; transform: scale(1); } }
+    @keyframes tap { 0%, 55% { transform: translateY(0) rotate(0); } 57.5% { transform: translateY(-5px) rotate(-9deg); } 61%, 100% { transform: translateY(0) rotate(0); } }
+    @keyframes stripe { 0% { transform: scaleX(1); opacity: 1; } 3% { transform: scaleX(1); opacity: 0; } 3.1%, 56.5% { transform: scaleX(0); opacity: 1; } 59.5%, 100% { transform: scaleX(1); opacity: 1; } }
+    @keyframes num { 0% { transform: scaleX(1); opacity: 1; } 3% { transform: scaleX(1); opacity: 0; } 3.1%, 59% { transform: scaleX(0); opacity: 1; } 61.5%, 100% { transform: scaleX(1); opacity: 1; } }
+    @keyframes plus { 0%, 59.5% { transform: translateY(8px); opacity: 0; } 62%, 66% { opacity: 1; } 70%, 100% { transform: translateY(-14px); opacity: 0; } }
+    @keyframes chk { 0% { stroke-dashoffset: 0; opacity: 1; } 3% { stroke-dashoffset: 0; opacity: 0; } 3.1%, 72.9% { stroke-dashoffset: 37; opacity: 0; } 73% { stroke-dashoffset: 37; opacity: 1; } 79%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+    @keyframes ring { 0%, 73% { transform: scale(1); opacity: 0; } 75% { transform: scale(1); opacity: .5; } 92%, 100% { transform: scale(1.9); opacity: 0; } }
+    @keyframes burst { 0%, 73% { transform: scale(.6); opacity: 0; } 76% { opacity: 1; } 84%, 100% { transform: scale(1.25); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .flow * { animation: none !important; } }
   </style>
 </defs>
 
@@ -51,20 +106,40 @@
 <text x="70" y="186" class="sans name">Furkan Reha Tutas</text>
 <text x="73" y="248" class="sans tag">From agent demo to a product people pay for.</text>
 
-<line x1="132" y1="326" x2="1148" y2="326" stroke="url(#line)" stroke-width="4"/>
-<circle class="ring" cx="1148" cy="326" r="25" fill="none" stroke="#3fb950" stroke-width="4" opacity="0"/>
+<g class="flow">
+<rect x="132" y="324" width="1016" height="4" fill="#3d444d"/>
+<rect class="fill" x="132" y="324" width="1016" height="4" fill="url(#line)"/>
+<circle class="run" cx="132" cy="326" r="8" fill="#3fb950"/>
+<circle class="ring" cx="1148" cy="326" r="25" fill="none" stroke="#3fb950" stroke-width="4"/>
+<path class="burst" d="M1181 326h8M1171 349l6 6M1148 359v8M1125 349l-6 6M1125 303l-6 -6M1148 293v-8M1171 303l6 -6" fill="none" stroke="#3fb950" stroke-width="4" stroke-linecap="round"/>
 
-<circle cx="132" cy="326" r="22" fill="#11161d" stroke="#656c76" stroke-width="4" stroke-dasharray="8 5.8"/>
-<circle cx="386" cy="326" r="22" fill="#11161d" stroke="#9198a1" stroke-width="4"/>
-<rect x="621" y="307" width="38" height="38" rx="4.5" fill="#11161d" stroke="#9198a1" stroke-width="4" transform="rotate(45 640 326)"/>
-<circle cx="894" cy="326" r="22" fill="#11161d" stroke="#9198a1" stroke-width="4"/>
-<circle cx="1148" cy="326" r="25" fill="#3fb950"/>
-<path d="M1136.5 326.5 l8.5 8.5 l15 -17.5" fill="none" stroke="#0d1117" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle class="runner" cx="132" cy="326" r="8" fill="#3fb950" opacity="0"/>
+<g class="dspin"><circle class="nd a" cx="132" cy="326" r="22" stroke-dasharray="8 5.8"/></g>
+<path class="ic fb play" d="M126 315.5 L144 326 L126 336.5 Z"/>
 
-<text x="132" y="396" class="mono step">demo</text>
-<text x="386" y="396" class="mono step">evals</text>
-<text x="640" y="396" class="mono step">gates</text>
-<text x="894" y="396" class="mono step">billing</text>
-<text x="1148" y="396" class="mono step last">product</text>
+<rect class="nd b" x="365" y="305" width="42" height="42" rx="10"/>
+<rect class="ic bar b1" x="374" y="328" width="6" height="10" rx="1.5"/>
+<rect class="ic bar b2" x="383" y="322" width="6" height="16" rx="1.5"/>
+<rect class="ic bar b3" x="392" y="316" width="6" height="22" rx="1.5"/>
+
+<g class="gspin">
+<rect class="nd c" x="621" y="307" width="38" height="38" rx="4.5" transform="rotate(45 640 326)"/>
+<path class="ic fb core" d="M640 316 L650 326 L640 336 L630 326 Z"/>
+</g>
+
+<text class="mono ic plus" x="894" y="296">+$</text>
+<g class="card">
+<rect class="nd d" x="868" y="308" width="52" height="36" rx="7"/>
+<rect class="ic wipe stripe" x="870" y="316" width="48" height="6"/>
+<rect class="ic wipe num" x="877" y="330" width="20" height="5" rx="2.5"/>
+</g>
+
+<circle class="nd pr fb e" cx="1148" cy="326" r="25"/>
+<path class="chk" d="M1136.5 326.5 l8.5 8.5 l15 -17.5" fill="none" stroke="#0d1117" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+<text x="132" y="396" class="mono step lb a">demo</text>
+<text x="386" y="396" class="mono step lb b">evals</text>
+<text x="640" y="396" class="mono step lb c">gates</text>
+<text x="894" y="396" class="mono step lb d">billing</text>
+<text x="1148" y="396" class="mono step lb pr fb e">product</text>
+</g>
 </svg>
