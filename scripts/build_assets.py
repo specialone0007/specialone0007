@@ -86,6 +86,8 @@ def banner(t):
     A dot runs the line again and again, and each step answers in its own way: the demo sketch spins,
     the eval bars rise, the gate turns, the billing card takes a payment, the product gets its check.
     After each run the picture rests a moment with every step done, which is also what reduced motion shows.
+    The first run starts a quarter second in, past the fade back to the start, so the page never opens on
+    the finished picture and then resets.
     """
     w, h = 1280, 440
     xs, y = [132, 386, 640, 894, 1148], 326
@@ -126,7 +128,7 @@ def banner(t):
     .name {{ font-size: 88px; font-weight: 700; letter-spacing: -2px; fill: {t['fg']}; }}
     .tag {{ font-size: 40px; font-weight: 400; fill: {t['muted']}; }}
     .step {{ font-size: 31px; text-anchor: middle; }}
-    .flow * {{ animation: 8s ease-in-out .6s infinite both; }}
+    .flow * {{ animation: 8s ease-in-out -.25s infinite both; }}
     .nd {{ --s0: {t['muted']}; --s1: {t['accent']}; --f0: {t['node']}; --f1: {t['node']}; stroke: {t['accent']}; fill: {t['node']}; stroke-width: 4; }}
     .lb {{ --s0: none; --s1: none; --f0: {t['muted']}; --f1: {t['lit']}; fill: {t['lit']}; }}
     .pr {{ --f1: {t['accent']}; fill: {t['accent']}; }}

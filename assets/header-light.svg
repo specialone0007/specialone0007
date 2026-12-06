@@ -25,7 +25,7 @@
     .name { font-size: 88px; font-weight: 700; letter-spacing: -2px; fill: #1f2328; }
     .tag { font-size: 40px; font-weight: 400; fill: #59636e; }
     .step { font-size: 31px; text-anchor: middle; }
-    .flow * { animation: 8s ease-in-out .6s infinite both; }
+    .flow * { animation: 8s ease-in-out -.25s infinite both; }
     .nd { --s0: #59636e; --s1: #1a7f37; --f0: #fafbfc; --f1: #fafbfc; stroke: #1a7f37; fill: #fafbfc; stroke-width: 4; }
     .lb { --s0: none; --s1: none; --f0: #59636e; --f1: #32383f; fill: #32383f; }
     .pr { --f1: #1a7f37; fill: #1a7f37; }
