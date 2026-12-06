@@ -18,6 +18,9 @@ ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+SOFT = "cubic-bezier(.2,.7,.2,1)"  # a quick start and a long, soft landing
+EASE = "cubic-bezier(.4,0,.2,1)"   # an even glide
+FALL = "cubic-bezier(.5,0,.8,.4)"  # a slow start that speeds up, like a drop
 
 THEMES = {
     "dark": dict(bg0="#161b22", bg1="#0d1117", border="#30363d", dot="#3d444d",
@@ -251,7 +254,9 @@ def banner(t):
 """
 
 
-HOLD, SWAP = 8, 1.4  # seconds a figure stays, and how long of that the change to the next one takes
+# Seconds a figure stays, seconds the change takes, and how far it rolls (px). The roll is as long as the
+# window in tile() is tall, give or take its 2px of headroom, so a figure that waits its turn is out of sight.
+HOLD, SWAP, ROLL = 8, 0.5, 46
 
 
 def _pct(x):
@@ -261,27 +266,29 @@ def _pct(x):
 def figure_css(count):
     """The rules that let `count` figures take turns in one corner.
 
-    Each figure holds for HOLD seconds. In its last SWAP seconds it drifts up and fades while the next one
-    fades in from just below, the two overlapping a little, so the words never sit on top of each other. The loop opens and closes
-    on the first figure, so the page loads on it and the join does not show. Every tile uses the same
-    timing, so tiles side by side change together.
+    Each figure holds for HOLD seconds. In its last SWAP seconds it rolls up out of a small window while the
+    next one rolls in from below, like a counter, so two figures never sit on top of each other. Once out of
+    sight a figure jumps back under the window in one step. The loop opens and closes on the first figure, so
+    the page loads on it and the join does not show. Every tile uses the same timing, so tiles side by side
+    change together.
     """
     if count == 1:
         return ""
     slot, d = 100 / count, 100 * SWAP / (count * HOLD)
     shown = "opacity: 1; transform: translateY(0);"
-    below = "opacity: 0; transform: translateY(3px);"
-    above = "opacity: 0; transform: translateY(-3px);"
-    rules = [f"    .fg {{ opacity: 0; animation: {count * HOLD}s ease-in-out infinite both; }}",
+    below = f"opacity: 1; transform: translateY({ROLL}px);"
+    above = f"opacity: 1; transform: translateY(-{ROLL}px);"
+    rules = [f"    .fg {{ opacity: 0; animation: {count * HOLD}s {EASE} infinite both; }}",
              "    .f0 { opacity: 1; }"]
     for k in range(count):
         start, end = k * slot, (k + 1) * slot
         if k == 0:
-            frames = (f"0%, {_pct(end - d)} {{ {shown} }} {_pct(end - 0.4 * d)} {{ {above} }} "
-                      f"{_pct(end - 0.4 * d + 0.01)}, {_pct(100 - 0.6 * d)} {{ {below} }} 100% {{ {shown} }}")
+            frames = (f"0%, {_pct(end - d)} {{ {shown} }} {_pct(end)} {{ {above} animation-timing-function: step-end; }} "
+                      f"{_pct(100 - d)} {{ {below} }} 100% {{ {shown} }}")
         else:
-            frames = (f"0%, {_pct(start - 0.6 * d)} {{ {below} }} {_pct(start)}, {_pct(end - d)} {{ {shown} }} "
-                      f"{_pct(end - 0.4 * d)}, 100% {{ {above} }}")
+            gone = "100%" if k == count - 1 else f"{_pct(end)}, 100%"
+            frames = (f"0%, {_pct(start - d)} {{ {below} }} {_pct(start)}, {_pct(end - d)} {{ {shown} }} "
+                      f"{gone} {{ {above} }}")
         rules.append(f"    .f{k} {{ animation-name: fig{k}; }}")
         rules.append(f"    @keyframes fig{k} {{ {frames} }}")
     rules.append("    @media (prefers-reduced-motion: reduce) { .fg { animation: none !important; } }")
@@ -291,7 +298,7 @@ def figure_css(count):
 def tile(t, name, tagline, figures, facts, stack, linked):
     """A 410x220 image with a 3px clear margin, so two tiles side by side get an even gutter.
 
-    The figures take turns in the top right corner; see figure_css.
+    The figures take turns in the top right corner, seen through a window they roll past; see figure_css.
     """
     w, h, m = 410, 220, 3
     figure_rows = "\n".join(
@@ -331,6 +338,7 @@ def tile(t, name, tagline, figures, facts, stack, linked):
     <stop offset="1" stop-color="#ffffff" stop-opacity="0.9"/>
   </linearGradient>
   <mask id="m"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask>
+  <clipPath id="win"><rect x="{w - m - 207}" y="{m + 19}" width="190" height="{ROLL + 2}"/></clipPath>
   <style>
     .sans {{ font-family: {SANS}; }}
     .mono {{ font-family: {MONO}; }}
@@ -348,7 +356,9 @@ def tile(t, name, tagline, figures, facts, stack, linked):
 
 <text x="{m + 20}" y="{m + 41}" class="sans name">{escape(name)}</text>
 <text x="{m + 20}" y="{m + 62}" class="sans tag">{escape(tagline)}</text>
+<g clip-path="url(#win)">
 {figure_rows}
+</g>
 <line x1="{m + 20}" y1="{m + 79}" x2="{w - m - 20}" y2="{m + 79}" stroke="{t['rule']}"/>
 
 {fact_rows}

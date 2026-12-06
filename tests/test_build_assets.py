@@ -15,6 +15,27 @@ def style_of(svg):
     return re.search(r"<style>(.*?)</style>", svg, re.S).group(1)
 
 
+def figure_track(css, k):
+    """One figure's keyframes as (percent, vertical offset in px, holds until the next frame) in order."""
+    body = next(line for line in css.splitlines() if f"@keyframes fig{k} " in line)
+    track = []
+    for stops, rule in re.findall(r"([\d.%, ]+) \{ ([^}]*) \}", body.split("{", 1)[1]):
+        y = float(re.search(r"translateY\((-?[\d.]+)", rule).group(1))
+        track += [(float(stop.strip().rstrip("%")), y, "step-end" in rule) for stop in stops.split(",")]
+    return track
+
+
+def offset_at(track, at):
+    """Where a figure is at `at` percent of the loop. Every figure moves on the same curve, so a straight
+    line between two frames keeps their distance and order right."""
+    for (p0, y0, holds), (p1, y1, _) in zip(track, track[1:]):
+        if p0 <= at <= p1:
+            if holds or p1 == p0:
+                return y1 if at == p1 else y0
+            return y0 + (y1 - y0) * (at - p0) / (p1 - p0)
+    raise AssertionError(f"no frame covers {at}%")
+
+
 class BannerTest(unittest.TestCase):
     def test_parses_as_xml(self):
         for theme, t in build_assets.THEMES.items():
@@ -85,6 +106,32 @@ class TileTest(unittest.TestCase):
                 first = next(line.strip() for line in style_of(svg).splitlines() if "@keyframes fig0 " in line)
                 self.assertRegex(first, r"^@keyframes fig0 \{ 0%, [\d.]+% " + re.escape(shown))
                 self.assertTrue(first.endswith("100% " + shown + " }"))
+
+    def test_figures_roll_one_at_a_time(self):
+        roll = build_assets.ROLL
+        for theme, slug, figures, svg in self.tiles():
+            with self.subTest(theme=theme, tile=slug):
+                tracks = [figure_track(style_of(svg), k) for k in range(len(figures))]
+                for step in range(0, 100 * 20 + 1):
+                    at = step / 20
+                    seen = sorted(y for y in (offset_at(track, at) for track in tracks) if abs(y) < roll)
+                    self.assertIn(len(seen), (1, 2), f"{len(seen)} figures in the window at {at}%")
+                    if len(seen) == 2:
+                        self.assertAlmostEqual(seen[1] - seen[0], roll, msg=f"figures overlap at {at}%")
+
+    def test_figures_sit_behind_the_window(self):
+        roll = build_assets.ROLL
+        for theme, slug, figures, svg in self.tiles():
+            with self.subTest(theme=theme, tile=slug):
+                doc = xml.dom.minidom.parseString(svg)
+                window = next(c for c in doc.getElementsByTagName("clipPath") if c.getAttribute("id") == "win")
+                height = int(window.getElementsByTagName("rect")[0].getAttribute("height"))
+                # no taller than the roll plus a little headroom, or a waiting figure would show
+                self.assertIn(height - roll, (0, 1, 2))
+                clipped = [g for g in doc.getElementsByTagName("g") if g.getAttribute("clip-path") == "url(#win)"]
+                self.assertEqual(len(clipped), 1)
+                inside = [g for g in clipped[0].getElementsByTagName("g") if g.getAttribute("class").startswith("fg ")]
+                self.assertEqual(len(inside), len(figures))
 
     def test_committed_tiles_match_the_script(self):
         for theme, slug, _, svg in self.tiles():
