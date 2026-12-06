@@ -53,8 +53,8 @@ class BannerTest(unittest.TestCase):
 class TileTest(unittest.TestCase):
     def tiles(self):
         for theme, t in build_assets.THEMES.items():
-            for i, (slug, *rest) in enumerate(build_assets.TILES):
-                yield theme, slug, rest[2], build_assets.tile(t, *rest, wait=build_assets.tile_wait(i))
+            for slug, *rest in build_assets.TILES:
+                yield theme, slug, rest[2], build_assets.tile(t, *rest)
 
     def test_parses_as_xml(self):
         for theme, slug, _, svg in self.tiles():

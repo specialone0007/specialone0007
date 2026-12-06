@@ -23,14 +23,14 @@
     .cap { font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: #59636e; text-anchor: end; }
     .fact { font-size: 13.5px; fill: #1f2328; }
     .chip { font-size: 11px; fill: #424a53; text-anchor: middle; }
-    .fg { opacity: 0; animation: 12s ease-in-out 0.3s infinite both; }
+    .fg { opacity: 0; animation: 24s ease-in-out infinite both; }
     .f0 { opacity: 1; }
     .f0 { animation-name: fig0; }
-    @keyframes fig0 { 0%, 29.17% { opacity: 1; transform: translateY(0); } 31.25% { opacity: 0; transform: translateY(-6px); } 31.26%, 97.92% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes fig0 { 0%, 27.5% { opacity: 1; transform: translateY(0); } 31% { opacity: 0; transform: translateY(-3px); } 31.01%, 96.5% { opacity: 0; transform: translateY(3px); } 100% { opacity: 1; transform: translateY(0); } }
     .f1 { animation-name: fig1; }
-    @keyframes fig1 { 0%, 31.25% { opacity: 0; transform: translateY(6px); } 33.33%, 62.5% { opacity: 1; transform: translateY(0); } 64.58%, 100% { opacity: 0; transform: translateY(-6px); } }
+    @keyframes fig1 { 0%, 29.83% { opacity: 0; transform: translateY(3px); } 33.33%, 60.83% { opacity: 1; transform: translateY(0); } 64.33%, 100% { opacity: 0; transform: translateY(-3px); } }
     .f2 { animation-name: fig2; }
-    @keyframes fig2 { 0%, 64.58% { opacity: 0; transform: translateY(6px); } 66.67%, 95.83% { opacity: 1; transform: translateY(0); } 97.92%, 100% { opacity: 0; transform: translateY(-6px); } }
+    @keyframes fig2 { 0%, 63.17% { opacity: 0; transform: translateY(3px); } 66.67%, 94.17% { opacity: 1; transform: translateY(0); } 97.67%, 100% { opacity: 0; transform: translateY(-3px); } }
     @media (prefers-reduced-motion: reduce) { .fg { animation: none !important; } }
   </style>
 </defs>

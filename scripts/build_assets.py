@@ -251,43 +251,44 @@ def banner(t):
 """
 
 
-HOLD, SWAP = 4, 0.5  # seconds a figure stays, and how long of that the change to the next one takes
+HOLD, SWAP = 8, 1.4  # seconds a figure stays, and how long of that the change to the next one takes
 
 
 def _pct(x):
     return f"{x:.2f}".rstrip("0").rstrip(".") + "%"
 
 
-def figure_css(count, wait):
+def figure_css(count):
     """The rules that let `count` figures take turns in one corner.
 
-    Each figure holds for HOLD seconds. In its last SWAP seconds it lifts out and the next one rises in. The
-    loop opens and closes on the first figure, so the page loads on it and the join does not show. `wait`
-    is the delay before this tile starts, so tiles side by side change one after another.
+    Each figure holds for HOLD seconds. In its last SWAP seconds it drifts up and fades while the next one
+    fades in from just below, the two overlapping a little, so the words never sit on top of each other. The loop opens and closes
+    on the first figure, so the page loads on it and the join does not show. Every tile uses the same
+    timing, so tiles side by side change together.
     """
     if count == 1:
         return ""
     slot, d = 100 / count, 100 * SWAP / (count * HOLD)
     shown = "opacity: 1; transform: translateY(0);"
-    below = "opacity: 0; transform: translateY(6px);"
-    above = "opacity: 0; transform: translateY(-6px);"
-    rules = [f"    .fg {{ opacity: 0; animation: {count * HOLD}s ease-in-out {wait}s infinite both; }}",
+    below = "opacity: 0; transform: translateY(3px);"
+    above = "opacity: 0; transform: translateY(-3px);"
+    rules = [f"    .fg {{ opacity: 0; animation: {count * HOLD}s ease-in-out infinite both; }}",
              "    .f0 { opacity: 1; }"]
     for k in range(count):
         start, end = k * slot, (k + 1) * slot
         if k == 0:
-            frames = (f"0%, {_pct(end - d)} {{ {shown} }} {_pct(end - d / 2)} {{ {above} }} "
-                      f"{_pct(end - d / 2 + 0.01)}, {_pct(100 - d / 2)} {{ {below} }} 100% {{ {shown} }}")
+            frames = (f"0%, {_pct(end - d)} {{ {shown} }} {_pct(end - 0.4 * d)} {{ {above} }} "
+                      f"{_pct(end - 0.4 * d + 0.01)}, {_pct(100 - 0.6 * d)} {{ {below} }} 100% {{ {shown} }}")
         else:
-            frames = (f"0%, {_pct(start - d / 2)} {{ {below} }} {_pct(start)}, {_pct(end - d)} {{ {shown} }} "
-                      f"{_pct(end - d / 2)}, 100% {{ {above} }}")
+            frames = (f"0%, {_pct(start - 0.6 * d)} {{ {below} }} {_pct(start)}, {_pct(end - d)} {{ {shown} }} "
+                      f"{_pct(end - 0.4 * d)}, 100% {{ {above} }}")
         rules.append(f"    .f{k} {{ animation-name: fig{k}; }}")
         rules.append(f"    @keyframes fig{k} {{ {frames} }}")
     rules.append("    @media (prefers-reduced-motion: reduce) { .fg { animation: none !important; } }")
     return "\n".join(rules) + "\n"
 
 
-def tile(t, name, tagline, figures, facts, stack, linked, wait=0):
+def tile(t, name, tagline, figures, facts, stack, linked):
     """A 410x220 image with a 3px clear margin, so two tiles side by side get an even gutter.
 
     The figures take turns in the top right corner; see figure_css.
@@ -339,7 +340,7 @@ def tile(t, name, tagline, figures, facts, stack, linked, wait=0):
     .cap {{ font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: {t['muted']}; text-anchor: end; }}
     .fact {{ font-size: 13.5px; fill: {t['fg']}; }}
     .chip {{ font-size: 11px; fill: {t['chip_fg']}; text-anchor: middle; }}
-{figure_css(len(figures), wait)}  </style>
+{figure_css(len(figures))}  </style>
 </defs>
 
 <rect x="{m + 0.5}" y="{m + 0.5}" width="{w - 2 * m - 1}" height="{h - 2 * m - 1}" rx="10" fill="url(#bg)" stroke="{t['border']}"/>
@@ -358,18 +359,12 @@ def tile(t, name, tagline, figures, facts, stack, linked, wait=0):
 """
 
 
-def tile_wait(i):
-    """Seconds before tile number `i` starts, so the tiles change in a short wave and then all rest."""
-    return round(i * 0.3, 1)
-
-
 def main():
     ASSETS.mkdir(exist_ok=True)
     for theme, t in THEMES.items():
         (ASSETS / f"header-{theme}.svg").write_text(banner(t), encoding="utf-8", newline="\n")
-        for i, (slug, *rest) in enumerate(TILES):
-            (ASSETS / f"tile-{slug}-{theme}.svg").write_text(tile(t, *rest, wait=tile_wait(i)), encoding="utf-8",
-                                                             newline="\n")
+        for slug, *rest in TILES:
+            (ASSETS / f"tile-{slug}-{theme}.svg").write_text(tile(t, *rest), encoding="utf-8", newline="\n")
     print("wrote", len(list(ASSETS.glob("*.svg"))), "files to", ASSETS)
 
 
