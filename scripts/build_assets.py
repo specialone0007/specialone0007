@@ -97,7 +97,7 @@ def banner(t):
     """Text on top, the five steps across the bottom. The name and tagline stay readable on a phone.
 
     A dot runs the line again and again, and each step answers in its own way: the demo sketch spins,
-    the eval bars rise, the gate turns, the billing card takes a payment, the product gets its check.
+    the eval bars rise, the gate turns, the billing card takes a payment, the product swells a little and gets its check.
     After each run the picture rests a moment with every step done, which is also what reduced motion shows.
     The first run starts a quarter second in, past the fade back to the start, so the page never opens on
     the finished picture and then resets.
@@ -163,15 +163,12 @@ def banner(t):
     .b3 {{ animation-name: bar3; }}
     .gspin {{ transform-origin: {x2}px {y}px; animation-name: gSpin; }}
     .core {{ animation-name: gCore; }}
-    .card {{ transform-origin: {x3}px {y}px; animation-name: tap; }}
+    .card {{ transform-origin: {x3}px {y}px; animation-name: lift; }}
     .wipe {{ transform-box: fill-box; transform-origin: 0 50%; }}
     .stripe {{ animation-name: stripe; }}
     .num {{ animation-name: num; }}
-    .plus {{ font-size: 24px; font-weight: 600; text-anchor: middle; opacity: 0; animation-name: plus; }}
+    .plus {{ font-size: 24px; font-weight: 600; text-anchor: middle; opacity: 0; animation-name: drop, shown; }}
     .chk {{ stroke-dasharray: 37; animation-name: chk; }}
-    .ring, .burst {{ transform-origin: {x4}px {y}px; opacity: 0; }}
-    .ring {{ animation-name: ring; }}
-    .burst {{ animation-name: burst; }}
     @keyframes run {{
       0%, 3% {{ transform: translateX(0); opacity: 0; }}
       5%, 9% {{ transform: translateX(0); opacity: 1; }}
@@ -192,21 +189,20 @@ def banner(t):
       72%, 100% {{ transform: scaleX(1); opacity: 1; }}
     }}
 {lights}
-    @keyframes pop {{ 0%, 72% {{ transform: scale(1); }} 74% {{ transform: scale(1.14); }} 78%, 100% {{ transform: scale(1); }} }}
+    @keyframes pop {{ 0%, 72% {{ transform: scale(1); animation-timing-function: {SOFT}; }} 76% {{ transform: scale(1.06); animation-timing-function: {EASE}; }} 82.5%, 100% {{ transform: scale(1); }} }}
     @keyframes dSpin {{ 0%, 3% {{ transform: rotate(0); }} 9%, 100% {{ transform: rotate(108deg); }} }}
     @keyframes dPlay {{ 0% {{ opacity: 1; transform: scale(1); }} 3%, 5% {{ opacity: 0; transform: scale(.3); }} 8%, 100% {{ opacity: 1; transform: scale(1); }} }}
-    @keyframes bar1 {{ 0% {{ transform: scaleY(1); opacity: 1; }} 3% {{ transform: scaleY(1); opacity: 0; }} 3.1%, 19% {{ transform: scaleY(0); opacity: 1; }} 22%, 100% {{ transform: scaleY(1); opacity: 1; }} }}
-    @keyframes bar2 {{ 0% {{ transform: scaleY(1); opacity: 1; }} 3% {{ transform: scaleY(1); opacity: 0; }} 3.1%, 21% {{ transform: scaleY(0); opacity: 1; }} 24%, 100% {{ transform: scaleY(1); opacity: 1; }} }}
-    @keyframes bar3 {{ 0% {{ transform: scaleY(1); opacity: 1; }} 3% {{ transform: scaleY(1); opacity: 0; }} 3.1%, 23% {{ transform: scaleY(0); opacity: 1; }} 26%, 100% {{ transform: scaleY(1); opacity: 1; }} }}
+    @keyframes bar1 {{ 0% {{ transform: scaleY(1); opacity: 1; }} 3% {{ transform: scaleY(1); opacity: 0; animation-timing-function: step-end; }} 3.1%, 19% {{ transform: scaleY(0); opacity: 1; }} 22%, 100% {{ transform: scaleY(1); opacity: 1; }} }}
+    @keyframes bar2 {{ 0% {{ transform: scaleY(1); opacity: 1; }} 3% {{ transform: scaleY(1); opacity: 0; animation-timing-function: step-end; }} 3.1%, 21% {{ transform: scaleY(0); opacity: 1; }} 24%, 100% {{ transform: scaleY(1); opacity: 1; }} }}
+    @keyframes bar3 {{ 0% {{ transform: scaleY(1); opacity: 1; }} 3% {{ transform: scaleY(1); opacity: 0; animation-timing-function: step-end; }} 3.1%, 23% {{ transform: scaleY(0); opacity: 1; }} 26%, 100% {{ transform: scaleY(1); opacity: 1; }} }}
     @keyframes gSpin {{ 0%, 37% {{ transform: rotate(0); }} 45%, 100% {{ transform: rotate(90deg); }} }}
     @keyframes gCore {{ 0% {{ opacity: 1; transform: scale(1); }} 3%, 41% {{ opacity: 0; transform: scale(0); }} 45%, 100% {{ opacity: 1; transform: scale(1); }} }}
-    @keyframes tap {{ 0%, 55% {{ transform: translateY(0) rotate(0); }} 57.5% {{ transform: translateY(-5px) rotate(-9deg); }} 61%, 100% {{ transform: translateY(0) rotate(0); }} }}
-    @keyframes stripe {{ 0% {{ transform: scaleX(1); opacity: 1; }} 3% {{ transform: scaleX(1); opacity: 0; }} 3.1%, 56.5% {{ transform: scaleX(0); opacity: 1; }} 59.5%, 100% {{ transform: scaleX(1); opacity: 1; }} }}
-    @keyframes num {{ 0% {{ transform: scaleX(1); opacity: 1; }} 3% {{ transform: scaleX(1); opacity: 0; }} 3.1%, 59% {{ transform: scaleX(0); opacity: 1; }} 61.5%, 100% {{ transform: scaleX(1); opacity: 1; }} }}
-    @keyframes plus {{ 0%, 59.5% {{ transform: translateY(8px); opacity: 0; }} 62%, 66% {{ opacity: 1; }} 70%, 100% {{ transform: translateY(-14px); opacity: 0; }} }}
-    @keyframes chk {{ 0% {{ stroke-dashoffset: 0; opacity: 1; }} 3% {{ stroke-dashoffset: 0; opacity: 0; }} 3.1%, 72.9% {{ stroke-dashoffset: 37; opacity: 0; }} 73% {{ stroke-dashoffset: 37; opacity: 1; }} 79%, 100% {{ stroke-dashoffset: 0; opacity: 1; }} }}
-    @keyframes ring {{ 0%, 73% {{ transform: scale(1); opacity: 0; }} 75% {{ transform: scale(1); opacity: .5; }} 92%, 100% {{ transform: scale(1.9); opacity: 0; }} }}
-    @keyframes burst {{ 0%, 73% {{ transform: scale(.6); opacity: 0; }} 76% {{ opacity: 1; }} 84%, 100% {{ transform: scale(1.25); opacity: 0; }} }}
+    @keyframes lift {{ 0%, 62% {{ transform: scale(1); animation-timing-function: {SOFT}; }} 65% {{ transform: scale(1.06); animation-timing-function: {EASE}; }} 70.5%, 100% {{ transform: scale(1); }} }}
+    @keyframes stripe {{ 0% {{ transform: scaleX(1); opacity: 1; }} 3% {{ transform: scaleX(1); opacity: 0; animation-timing-function: step-end; }} 3.1%, 63.5% {{ transform: scaleX(0); opacity: 1; animation-timing-function: {SOFT}; }} 68%, 100% {{ transform: scaleX(1); opacity: 1; }} }}
+    @keyframes num {{ 0% {{ transform: scaleX(1); opacity: 1; }} 3% {{ transform: scaleX(1); opacity: 0; animation-timing-function: step-end; }} 3.1%, 66.5% {{ transform: scaleX(0); opacity: 1; animation-timing-function: {SOFT}; }} 71%, 100% {{ transform: scaleX(1); opacity: 1; }} }}
+    @keyframes drop {{ 0%, 58.5% {{ transform: translateY(-8px); animation-timing-function: {FALL}; }} 63%, 100% {{ transform: translateY(26px); }} }}
+    @keyframes shown {{ 0%, 55.5% {{ opacity: 0; }} 58%, 61.5% {{ opacity: 1; }} 63%, 100% {{ opacity: 0; }} }}
+    @keyframes chk {{ 0% {{ stroke-dashoffset: 0; opacity: 1; }} 3% {{ stroke-dashoffset: 0; opacity: 0; }} 3.1%, 73.9% {{ stroke-dashoffset: 37; opacity: 0; }} 74% {{ stroke-dashoffset: 37; opacity: 1; animation-timing-function: {EASE}; }} 82%, 100% {{ stroke-dashoffset: 0; opacity: 1; }} }}
     @media (prefers-reduced-motion: reduce) {{ .flow * {{ animation: none !important; }} }}
   </style>
 </defs>
@@ -222,8 +218,6 @@ def banner(t):
 <rect x="{x0}" y="{y - 2}" width="{run}" height="4" fill="{t['dot']}"/>
 <rect class="fill" x="{x0}" y="{y - 2}" width="{run}" height="4" fill="url(#line)"/>
 <circle class="run" cx="{x0}" cy="{y}" r="8" fill="{t['accent']}"/>
-<circle class="ring" cx="{x4}" cy="{y}" r="25" fill="none" stroke="{t['accent']}" stroke-width="4"/>
-<path class="burst" d="M{x4 + 33} {y}h8M{x4 + 23} {y + 23}l6 6M{x4} {y + 33}v8M{x4 - 23} {y + 23}l-6 6M{x4 - 23} {y - 23}l-6 -6M{x4} {y - 33}v-8M{x4 + 23} {y - 23}l6 -6" fill="none" stroke="{t['accent']}" stroke-width="4" stroke-linecap="round"/>
 
 <g class="dspin"><circle class="nd a" cx="{x0}" cy="{y}" r="22" stroke-dasharray="8 5.8"/></g>
 <path class="ic fb play" d="M{x0 - 6} {y - 10.5} L{x0 + 12} {y} L{x0 - 6} {y + 10.5} Z"/>

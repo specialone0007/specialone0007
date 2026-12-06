@@ -63,6 +63,21 @@ class BannerTest(unittest.TestCase):
                 used = {c for attr in re.findall(r'class="([^"]+)"', svg) for c in attr.split()}
                 self.assertEqual(used - styled, set(), "class in the markup with no style rule")
 
+    def test_the_dollar_is_hidden_without_motion(self):
+        for theme, t in build_assets.THEMES.items():
+            with self.subTest(theme=theme):
+                rule = re.search(r"\.plus \{([^}]*)\}", style_of(build_assets.banner(t))).group(1)
+                self.assertIn("opacity: 0;", rule)
+
+    def test_a_wipe_starts_again_in_one_step(self):
+        for theme, t in build_assets.THEMES.items():
+            css = style_of(build_assets.banner(t))
+            for name in ["bar1", "bar2", "bar3", "stripe", "num"]:
+                with self.subTest(theme=theme, wipe=name):
+                    frames = next(line for line in css.splitlines() if f"@keyframes {name} " in line)
+                    # full and faded out at 3%, empty at 3.1%: nothing may be drawn between the two
+                    self.assertRegex(frames, r" 3% \{[^}]*opacity: 0; animation-timing-function: step-end; \} 3\.1%")
+
     def test_committed_banners_match_the_script(self):
         for theme, t in build_assets.THEMES.items():
             with self.subTest(theme=theme):
