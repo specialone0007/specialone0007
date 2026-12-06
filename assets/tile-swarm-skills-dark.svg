@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
 <title id="t">swarm-skills</title>
-<desc id="d">swarm-skills. Review and audit skills for AI agents. 7 skills. A fresh critic scores every change out of 10. Built as sole author, with an eval harness. Two audits merged into GitHub's awesome-copilot. Stack: Agent skills, Evals, npx installer.</desc>
+<desc id="d">swarm-skills. Review and audit skills for AI agents. 7 skills, 9/10 default gate, 3 eval suites. A fresh critic scores every change out of 10. Built as sole author, with an eval harness. Two audits merged into GitHub's awesome-copilot. Stack: Agent skills, Evals, npx installer.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#161b22"/>
@@ -23,6 +23,15 @@
     .cap { font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: #9198a1; text-anchor: end; }
     .fact { font-size: 13.5px; fill: #f0f6fc; }
     .chip { font-size: 11px; fill: #c9d1d9; text-anchor: middle; }
+    .fg { opacity: 0; animation: 12s ease-in-out 1.2s infinite both; }
+    .f0 { opacity: 1; }
+    .f0 { animation-name: fig0; }
+    @keyframes fig0 { 0%, 29.17% { opacity: 1; transform: translateY(0); } 31.25% { opacity: 0; transform: translateY(-6px); } 31.26%, 97.92% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+    .f1 { animation-name: fig1; }
+    @keyframes fig1 { 0%, 31.25% { opacity: 0; transform: translateY(6px); } 33.33%, 62.5% { opacity: 1; transform: translateY(0); } 64.58%, 100% { opacity: 0; transform: translateY(-6px); } }
+    .f2 { animation-name: fig2; }
+    @keyframes fig2 { 0%, 64.58% { opacity: 0; transform: translateY(6px); } 66.67%, 95.83% { opacity: 1; transform: translateY(0); } 97.92%, 100% { opacity: 0; transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .fg { animation: none !important; } }
   </style>
 </defs>
 
@@ -31,8 +40,9 @@
 
 <text x="23" y="44" class="sans name">swarm-skills</text>
 <text x="23" y="65" class="sans tag">Review and audit skills for AI agents</text>
-<text x="387" y="49" class="sans fig">7</text>
-<text x="387" y="65" class="mono cap">SKILLS</text>
+<g class="fg f0"><text x="387" y="49" class="sans fig">7</text><text x="387" y="65" class="mono cap">SKILLS</text></g>
+<g class="fg f1"><text x="387" y="49" class="sans fig">9/10</text><text x="387" y="65" class="mono cap">DEFAULT GATE</text></g>
+<g class="fg f2"><text x="387" y="49" class="sans fig">3</text><text x="387" y="65" class="mono cap">EVAL SUITES</text></g>
 <line x1="23" y1="82" x2="387" y2="82" stroke="#21262d"/>
 
 <circle cx="28" cy="103" r="2.5" fill="#3fb950"/><text x="40" y="107.5" class="sans fact">A fresh critic scores every change out of 10</text>

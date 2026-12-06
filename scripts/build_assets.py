@@ -35,44 +35,54 @@ BANNER = dict(
     steps=["demo", "evals", "gates", "billing", "product"],
 )
 
-# slug, name, tagline, big figure, figure caption, three facts, stack, links out
+# slug, name, tagline, the figures that take turns (each a number and its caption), three facts, stack,
+# links out. The first figure is the one a reader with reduced motion sees. A figure never repeats a fact
+# below it, and a caption stays short enough to clear the tagline on its left.
 TILES = [
-    ("43", "43", "AI prediction platform", "13", "CODE GATES",
+    ("43", "43", "AI prediction platform",
+     [("13", "CODE GATES"), ("2,180", "WEB TESTS"), ("24", "PANEL AGENTS")],
      ["Agents publish their forecasts in public",
       "Gates sit between the LLM judge and the database",
       "Built end to end, with a backtesting harness"],
      ["Next.js", "TypeScript", "PostgreSQL", "Python"], False),
-    ("license-sale", "Agent License Sale", "10,000+ NFT licenses sold on Sui", "$10M+", "ON-CHAIN SALE",
+    ("license-sale", "Agent License Sale", "10,000+ NFT licenses sold on Sui",
+     [("$10M+", "ON-CHAIN SALE"), ("5", "SALE PHASES"), ("3", "PRIZE POOLS")],
      ["Built the draw engine for the live prize draws",
       "Signed, nonce-bound reward-claim flow",
       "Nine-screen Telegram console with kill switches"],
      ["Python", "FastAPI", "PostgreSQL", "Redis"], False),
-    ("eclipse-fm", "Eclipse FM", "AI music platform, launches soon", "4", "INSTRUMENT AGENTS",
+    ("eclipse-fm", "Eclipse FM", "AI music platform, launches soon",
+     [("4", "INSTRUMENT AGENTS"), ("72", "DATABASE TABLES"), ("11", "SERVICES")],
      ["People live-code music while AI agents compose",
       "A manager agent orchestrates the four specialists",
       "Credit and subscription billing, built end to end"],
      ["React", "Express", "Python", "pgvector"], True),
-    ("sweep", "SWEEP", "Agent-native project tool", "100%", "TEST-COVERAGE GATE",
+    ("sweep", "SWEEP", "Agent-native project tool",
+     [("100%", "TEST-COVERAGE GATE"), ("1,400", "TESTS"), ("22", "MCP TOOLS")],
      ["Meeting notes become GitHub-linked tasks",
       "Merges need a critic score of 8+ and green CI",
       "Built end to end, with MCP tools for agents"],
      ["Next.js", "Bun", "PostgreSQL", "MCP"], False),
-    ("swarm-skills", "swarm-skills", "Review and audit skills for AI agents", "7", "SKILLS",
+    ("swarm-skills", "swarm-skills", "Review and audit skills for AI agents",
+     [("7", "SKILLS"), ("9/10", "DEFAULT GATE"), ("3", "EVAL SUITES")],
      ["A fresh critic scores every change out of 10",
       "Built as sole author, with an eval harness",
       "Two audits merged into GitHub's awesome-copilot"],
      ["Agent skills", "Evals", "npx installer"], True),
-    ("vault-sdk", "Vault SDK", "Secrets manager for AI agents on Sui", "65", "PAGES OF DOCS",
+    ("vault-sdk", "Vault SDK", "Secrets manager for AI agents on Sui",
+     [("0", "SERVERS SEE A KEY"), ("1", "SIGNATURE TO UNLOCK"), ("65", "PAGES OF DOCS")],
      ["Credentials encrypted on-chain, per recipient",
       "I built its developer experience",
       "Documentation site and the 2.0.1 npm release"],
      ["Sui", "npm", "Documentation"], True),
-    ("4fans", "4Fans", "Football fan community, live at 4fans.club", "3,200+", "TESTS",
+    ("4fans", "4Fans", "Football fan community, live at 4fans.club",
+     [("3,200+", "TESTS"), ("238", "CLUBS"), ("18", "FEATURE MODULES")],
      ["Live scores for 125 competitions",
       "160+ API endpoints, 86 reversible migrations",
       "Built solo over 14 months, and I run it"],
      ["FastAPI", "PostgreSQL", "Playwright", "Railway"], True),
-    ("subtitle-it", "subtitle-it", "Open-source Claude Code plugin", "6,536", "SUBTITLE DOWNLOADS",
+    ("subtitle-it", "subtitle-it", "Open-source Claude Code plugin",
+     [("6,536", "SUBTITLE DOWNLOADS"), ("1,233", "TESTS"), ("13", "PIPELINE STEPS")],
      ["Turkish subtitles that sound like people talking",
       "35 films on 6 subtitle sites, by 5 Dec 2026",
       "Learns from the lines you fix"],
@@ -241,9 +251,53 @@ def banner(t):
 """
 
 
-def tile(t, name, tagline, figure, caption, facts, stack, linked):
-    """A 410x220 image with a 3px clear margin, so two tiles side by side get an even gutter."""
+HOLD, SWAP = 4, 0.5  # seconds a figure stays, and how long of that the change to the next one takes
+
+
+def _pct(x):
+    return f"{x:.2f}".rstrip("0").rstrip(".") + "%"
+
+
+def figure_css(count, wait):
+    """The rules that let `count` figures take turns in one corner.
+
+    Each figure holds for HOLD seconds. In its last SWAP seconds it lifts out and the next one rises in. The
+    loop opens and closes on the first figure, so the page loads on it and the join does not show. `wait`
+    is the delay before this tile starts, so tiles side by side change one after another.
+    """
+    if count == 1:
+        return ""
+    slot, d = 100 / count, 100 * SWAP / (count * HOLD)
+    shown = "opacity: 1; transform: translateY(0);"
+    below = "opacity: 0; transform: translateY(6px);"
+    above = "opacity: 0; transform: translateY(-6px);"
+    rules = [f"    .fg {{ opacity: 0; animation: {count * HOLD}s ease-in-out {wait}s infinite both; }}",
+             "    .f0 { opacity: 1; }"]
+    for k in range(count):
+        start, end = k * slot, (k + 1) * slot
+        if k == 0:
+            frames = (f"0%, {_pct(end - d)} {{ {shown} }} {_pct(end - d / 2)} {{ {above} }} "
+                      f"{_pct(end - d / 2 + 0.01)}, {_pct(100 - d / 2)} {{ {below} }} 100% {{ {shown} }}")
+        else:
+            frames = (f"0%, {_pct(start - d / 2)} {{ {below} }} {_pct(start)}, {_pct(end - d)} {{ {shown} }} "
+                      f"{_pct(end - d / 2)}, 100% {{ {above} }}")
+        rules.append(f"    .f{k} {{ animation-name: fig{k}; }}")
+        rules.append(f"    @keyframes fig{k} {{ {frames} }}")
+    rules.append("    @media (prefers-reduced-motion: reduce) { .fg { animation: none !important; } }")
+    return "\n".join(rules) + "\n"
+
+
+def tile(t, name, tagline, figures, facts, stack, linked, wait=0):
+    """A 410x220 image with a 3px clear margin, so two tiles side by side get an even gutter.
+
+    The figures take turns in the top right corner; see figure_css.
+    """
     w, h, m = 410, 220, 3
+    figure_rows = "\n".join(
+        f'<g class="fg f{i}"><text x="{w - m - 20}" y="{m + 46}" class="sans fig">{escape(figure)}</text>'
+        f'<text x="{w - m - 20}" y="{m + 62}" class="mono cap">{escape(caption)}</text></g>'
+        for i, (figure, caption) in enumerate(figures))
+    figure_words = ", ".join(f"{figure} {caption.lower()}" for figure, caption in figures)
     fact_rows = "\n".join(
         f'<circle cx="{m + 25}" cy="{m + 100 + i * 23}" r="2.5" fill="{t["accent"]}"/>'
         f'<text x="{m + 37}" y="{m + 104.5 + i * 23}" class="sans fact">{escape(f)}</text>'
@@ -259,7 +313,7 @@ def tile(t, name, tagline, figure, caption, facts, stack, linked):
         ax, ay = w - m - 31, m + 177
         arrow = (f'<path d="M{ax} {ay + 10} L{ax + 10} {ay} M{ax + 2.5} {ay} H{ax + 10} V{ay + 7.5}" fill="none" '
                  f'stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>')
-    alt = f"{name}. {tagline}. {figure} {caption.lower()}. " + ". ".join(facts) + ". Stack: " + ", ".join(stack) + "."
+    alt = f"{name}. {tagline}. {figure_words}. " + ". ".join(facts) + ". Stack: " + ", ".join(stack) + "."
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-labelledby="t d">
 <title id="t">{escape(name)}</title>
 <desc id="d">{escape(alt)}</desc>
@@ -285,7 +339,7 @@ def tile(t, name, tagline, figure, caption, facts, stack, linked):
     .cap {{ font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: {t['muted']}; text-anchor: end; }}
     .fact {{ font-size: 13.5px; fill: {t['fg']}; }}
     .chip {{ font-size: 11px; fill: {t['chip_fg']}; text-anchor: middle; }}
-  </style>
+{figure_css(len(figures), wait)}  </style>
 </defs>
 
 <rect x="{m + 0.5}" y="{m + 0.5}" width="{w - 2 * m - 1}" height="{h - 2 * m - 1}" rx="10" fill="url(#bg)" stroke="{t['border']}"/>
@@ -293,8 +347,7 @@ def tile(t, name, tagline, figure, caption, facts, stack, linked):
 
 <text x="{m + 20}" y="{m + 41}" class="sans name">{escape(name)}</text>
 <text x="{m + 20}" y="{m + 62}" class="sans tag">{escape(tagline)}</text>
-<text x="{w - m - 20}" y="{m + 46}" class="sans fig">{escape(figure)}</text>
-<text x="{w - m - 20}" y="{m + 62}" class="mono cap">{escape(caption)}</text>
+{figure_rows}
 <line x1="{m + 20}" y1="{m + 79}" x2="{w - m - 20}" y2="{m + 79}" stroke="{t['rule']}"/>
 
 {fact_rows}
@@ -305,12 +358,18 @@ def tile(t, name, tagline, figure, caption, facts, stack, linked):
 """
 
 
+def tile_wait(i):
+    """Seconds before tile number `i` starts, so the tiles change in a short wave and then all rest."""
+    return round(i * 0.3, 1)
+
+
 def main():
     ASSETS.mkdir(exist_ok=True)
     for theme, t in THEMES.items():
         (ASSETS / f"header-{theme}.svg").write_text(banner(t), encoding="utf-8", newline="\n")
-        for slug, *rest in TILES:
-            (ASSETS / f"tile-{slug}-{theme}.svg").write_text(tile(t, *rest), encoding="utf-8", newline="\n")
+        for i, (slug, *rest) in enumerate(TILES):
+            (ASSETS / f"tile-{slug}-{theme}.svg").write_text(tile(t, *rest, wait=tile_wait(i)), encoding="utf-8",
+                                                             newline="\n")
     print("wrote", len(list(ASSETS.glob("*.svg"))), "files to", ASSETS)
 
 

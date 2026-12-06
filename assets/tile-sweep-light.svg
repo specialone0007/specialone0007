@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
 <title id="t">SWEEP</title>
-<desc id="d">SWEEP. Agent-native project tool. 100% test-coverage gate. Meeting notes become GitHub-linked tasks. Merges need a critic score of 8+ and green CI. Built end to end, with MCP tools for agents. Stack: Next.js, Bun, PostgreSQL, MCP.</desc>
+<desc id="d">SWEEP. Agent-native project tool. 100% test-coverage gate, 1,400 tests, 22 mcp tools. Meeting notes become GitHub-linked tasks. Merges need a critic score of 8+ and green CI. Built end to end, with MCP tools for agents. Stack: Next.js, Bun, PostgreSQL, MCP.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#ffffff"/>
@@ -23,6 +23,15 @@
     .cap { font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: #59636e; text-anchor: end; }
     .fact { font-size: 13.5px; fill: #1f2328; }
     .chip { font-size: 11px; fill: #424a53; text-anchor: middle; }
+    .fg { opacity: 0; animation: 12s ease-in-out 0.9s infinite both; }
+    .f0 { opacity: 1; }
+    .f0 { animation-name: fig0; }
+    @keyframes fig0 { 0%, 29.17% { opacity: 1; transform: translateY(0); } 31.25% { opacity: 0; transform: translateY(-6px); } 31.26%, 97.92% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0); } }
+    .f1 { animation-name: fig1; }
+    @keyframes fig1 { 0%, 31.25% { opacity: 0; transform: translateY(6px); } 33.33%, 62.5% { opacity: 1; transform: translateY(0); } 64.58%, 100% { opacity: 0; transform: translateY(-6px); } }
+    .f2 { animation-name: fig2; }
+    @keyframes fig2 { 0%, 64.58% { opacity: 0; transform: translateY(6px); } 66.67%, 95.83% { opacity: 1; transform: translateY(0); } 97.92%, 100% { opacity: 0; transform: translateY(-6px); } }
+    @media (prefers-reduced-motion: reduce) { .fg { animation: none !important; } }
   </style>
 </defs>
 
@@ -31,8 +40,9 @@
 
 <text x="23" y="44" class="sans name">SWEEP</text>
 <text x="23" y="65" class="sans tag">Agent-native project tool</text>
-<text x="387" y="49" class="sans fig">100%</text>
-<text x="387" y="65" class="mono cap">TEST-COVERAGE GATE</text>
+<g class="fg f0"><text x="387" y="49" class="sans fig">100%</text><text x="387" y="65" class="mono cap">TEST-COVERAGE GATE</text></g>
+<g class="fg f1"><text x="387" y="49" class="sans fig">1,400</text><text x="387" y="65" class="mono cap">TESTS</text></g>
+<g class="fg f2"><text x="387" y="49" class="sans fig">22</text><text x="387" y="65" class="mono cap">MCP TOOLS</text></g>
 <line x1="23" y1="82" x2="387" y2="82" stroke="#e4e8ec"/>
 
 <circle cx="28" cy="103" r="2.5" fill="#1a7f37"/><text x="40" y="107.5" class="sans fact">Meeting notes become GitHub-linked tasks</text>
