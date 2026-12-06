@@ -83,9 +83,9 @@ TILES = [
 def banner(t):
     """Text on top, the five steps across the bottom. The name and tagline stay readable on a phone.
 
-    A dot runs the line three times and each step answers in its own way: the demo sketch spins,
+    A dot runs the line again and again, and each step answers in its own way: the demo sketch spins,
     the eval bars rise, the gate turns, the billing card takes a payment, the product gets its check.
-    The picture then rests with every step done, which is also what reduced motion shows.
+    After each run the picture rests a moment with every step done, which is also what reduced motion shows.
     """
     w, h = 1280, 440
     xs, y = [132, 386, 640, 894, 1148], 326
@@ -126,7 +126,7 @@ def banner(t):
     .name {{ font-size: 88px; font-weight: 700; letter-spacing: -2px; fill: {t['fg']}; }}
     .tag {{ font-size: 40px; font-weight: 400; fill: {t['muted']}; }}
     .step {{ font-size: 31px; text-anchor: middle; }}
-    .flow * {{ animation: 8s ease-in-out .6s 3 both; }}
+    .flow * {{ animation: 8s ease-in-out .6s infinite both; }}
     .nd {{ --s0: {t['muted']}; --s1: {t['accent']}; --f0: {t['node']}; --f1: {t['node']}; stroke: {t['accent']}; fill: {t['node']}; stroke-width: 4; }}
     .lb {{ --s0: none; --s1: none; --f0: {t['muted']}; --f1: {t['lit']}; fill: {t['lit']}; }}
     .pr {{ --f1: {t['accent']}; fill: {t['accent']}; }}
