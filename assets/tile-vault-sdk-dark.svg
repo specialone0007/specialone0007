@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
 <title id="t">Vault SDK</title>
-<desc id="d">Vault SDK. Secrets manager for AI agents on Sui. 0 servers see a key, 1 signature to unlock, 65 pages of docs. Credentials encrypted on-chain, per recipient. I built its developer experience. Documentation site and the 2.0.1 npm release. Stack: Sui, npm, Documentation.</desc>
+<desc id="d">Vault SDK. Secrets manager for AI agents. 0 servers see a key, 1 signature to unlock, 50+ pages of docs. Secrets are encrypted for each recipient. I own its developer experience. Documentation, agent skill and npm release. Stack: npm, Agent skills, Documentation.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#161b22"/>
@@ -40,18 +40,18 @@
 <rect x="4" y="4" width="402" height="212" rx="9.5" fill="url(#dots)" mask="url(#m)"/>
 
 <text x="23" y="44" class="sans name">Vault SDK</text>
-<text x="23" y="65" class="sans tag">Secrets manager for AI agents on Sui</text>
+<text x="23" y="65" class="sans tag">Secrets manager for AI agents</text>
 <g clip-path="url(#win)">
 <g class="fg f0"><text x="387" y="49" class="sans fig">0</text><text x="387" y="65" class="mono cap">SERVERS SEE A KEY</text></g>
 <g class="fg f1"><text x="387" y="49" class="sans fig">1</text><text x="387" y="65" class="mono cap">SIGNATURE TO UNLOCK</text></g>
-<g class="fg f2"><text x="387" y="49" class="sans fig">65</text><text x="387" y="65" class="mono cap">PAGES OF DOCS</text></g>
+<g class="fg f2"><text x="387" y="49" class="sans fig">50+</text><text x="387" y="65" class="mono cap">PAGES OF DOCS</text></g>
 </g>
 <line x1="23" y1="82" x2="387" y2="82" stroke="#21262d"/>
 
-<circle cx="28" cy="103" r="2.5" fill="#3fb950"/><text x="40" y="107.5" class="sans fact">Credentials encrypted on-chain, per recipient</text>
-<circle cx="28" cy="126" r="2.5" fill="#3fb950"/><text x="40" y="130.5" class="sans fact">I built its developer experience</text>
-<circle cx="28" cy="149" r="2.5" fill="#3fb950"/><text x="40" y="153.5" class="sans fact">Documentation site and the 2.0.1 npm release</text>
+<circle cx="28" cy="103" r="2.5" fill="#3fb950"/><text x="40" y="107.5" class="sans fact">Secrets are encrypted for each recipient</text>
+<circle cx="28" cy="126" r="2.5" fill="#3fb950"/><text x="40" y="130.5" class="sans fact">I own its developer experience</text>
+<circle cx="28" cy="149" r="2.5" fill="#3fb950"/><text x="40" y="153.5" class="sans fact">Documentation, agent skill and npm release</text>
 
-<rect x="23" y="173" width="38" height="24" rx="12" fill="#21262d"/><text x="42.0" y="189" class="mono chip">Sui</text><rect x="68" y="173" width="38" height="24" rx="12" fill="#21262d"/><text x="87.0" y="189" class="mono chip">npm</text><rect x="113" y="173" width="105" height="24" rx="12" fill="#21262d"/><text x="165.5" y="189" class="mono chip">Documentation</text>
+<rect x="23" y="173" width="38" height="24" rx="12" fill="#21262d"/><text x="42.0" y="189" class="mono chip">npm</text><rect x="68" y="173" width="98" height="24" rx="12" fill="#21262d"/><text x="117.0" y="189" class="mono chip">Agent skills</text><rect x="173" y="173" width="105" height="24" rx="12" fill="#21262d"/><text x="225.5" y="189" class="mono chip">Documentation</text>
 <path d="M376 190 L386 180 M378.5 180 H386 V187.5" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

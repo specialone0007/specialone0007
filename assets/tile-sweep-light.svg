@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
 <title id="t">SWEEP</title>
-<desc id="d">SWEEP. Agent-native project tool. 100% test-coverage gate, 1,400 tests, 22 mcp tools. Meeting notes become GitHub-linked tasks. Merges need a critic score of 8+ and green CI. Built end to end, with MCP tools for agents. Stack: Next.js, Bun, PostgreSQL, MCP.</desc>
+<desc id="d">SWEEP. The system Swarm's engineering runs on. 100% test coverage, 1,800+ tests, 22 agent tools. Team calls and tickets become GitHub-linked tasks. Nothing merges without passing an AI code review. I own it end to end, with an MCP server for agents. Stack: Next.js, Bun, PostgreSQL, MCP.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#ffffff"/>
@@ -40,17 +40,17 @@
 <rect x="4" y="4" width="402" height="212" rx="9.5" fill="url(#dots)" mask="url(#m)"/>
 
 <text x="23" y="44" class="sans name">SWEEP</text>
-<text x="23" y="65" class="sans tag">Agent-native project tool</text>
+<text x="23" y="65" class="sans tag">The system Swarm's engineering runs on</text>
 <g clip-path="url(#win)">
-<g class="fg f0"><text x="387" y="49" class="sans fig">100%</text><text x="387" y="65" class="mono cap">TEST-COVERAGE GATE</text></g>
-<g class="fg f1"><text x="387" y="49" class="sans fig">1,400</text><text x="387" y="65" class="mono cap">TESTS</text></g>
-<g class="fg f2"><text x="387" y="49" class="sans fig">22</text><text x="387" y="65" class="mono cap">MCP TOOLS</text></g>
+<g class="fg f0"><text x="387" y="49" class="sans fig">100%</text><text x="387" y="65" class="mono cap">TEST COVERAGE</text></g>
+<g class="fg f1"><text x="387" y="49" class="sans fig">1,800+</text><text x="387" y="65" class="mono cap">TESTS</text></g>
+<g class="fg f2"><text x="387" y="49" class="sans fig">22</text><text x="387" y="65" class="mono cap">AGENT TOOLS</text></g>
 </g>
 <line x1="23" y1="82" x2="387" y2="82" stroke="#e4e8ec"/>
 
-<circle cx="28" cy="103" r="2.5" fill="#1a7f37"/><text x="40" y="107.5" class="sans fact">Meeting notes become GitHub-linked tasks</text>
-<circle cx="28" cy="126" r="2.5" fill="#1a7f37"/><text x="40" y="130.5" class="sans fact">Merges need a critic score of 8+ and green CI</text>
-<circle cx="28" cy="149" r="2.5" fill="#1a7f37"/><text x="40" y="153.5" class="sans fact">Built end to end, with MCP tools for agents</text>
+<circle cx="28" cy="103" r="2.5" fill="#1a7f37"/><text x="40" y="107.5" class="sans fact">Team calls and tickets become GitHub-linked tasks</text>
+<circle cx="28" cy="126" r="2.5" fill="#1a7f37"/><text x="40" y="130.5" class="sans fact">Nothing merges without passing an AI code review</text>
+<circle cx="28" cy="149" r="2.5" fill="#1a7f37"/><text x="40" y="153.5" class="sans fact">I own it end to end, with an MCP server for agents</text>
 
 <rect x="23" y="173" width="65" height="24" rx="12" fill="#eaeef2"/><text x="55.5" y="189" class="mono chip">Next.js</text><rect x="95" y="173" width="38" height="24" rx="12" fill="#eaeef2"/><text x="114.0" y="189" class="mono chip">Bun</text><rect x="140" y="173" width="85" height="24" rx="12" fill="#eaeef2"/><text x="182.5" y="189" class="mono chip">PostgreSQL</text><rect x="232" y="173" width="38" height="24" rx="12" fill="#eaeef2"/><text x="251.0" y="189" class="mono chip">MCP</text>
 

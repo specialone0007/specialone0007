@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
-<title id="t">swarm-skills</title>
-<desc id="d">swarm-skills. Review and audit skills for AI agents. 7 skills, 9/10 default gate, 3 eval suites. A fresh critic scores every change out of 10. Built as sole author, with an eval harness. Two audits merged into GitHub's awesome-copilot. Stack: Agent skills, Evals, npx installer.</desc>
+<title id="t">Swarm Skills</title>
+<desc id="d">Swarm Skills. Review and audit skills for AI agents. 42,000+ star collection, 2 skills in it. Two are part of GitHub's own awesome-copilot. A fresh critic scores every change out of 10. I wrote them, with evals that test them. Stack: Agent skills, Evals, npx installer.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#161b22"/>
@@ -24,14 +24,12 @@
     .cap { font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; fill: #9198a1; text-anchor: end; }
     .fact { font-size: 13.5px; fill: #f0f6fc; }
     .chip { font-size: 11px; fill: #c9d1d9; text-anchor: middle; }
-    .fg { opacity: 0; animation: 24s cubic-bezier(.4,0,.2,1) infinite both; }
+    .fg { opacity: 0; animation: 16s cubic-bezier(.4,0,.2,1) infinite both; }
     .f0 { opacity: 1; }
     .f0 { animation-name: fig0; }
-    @keyframes fig0 { 0%, 31.25% { opacity: 1; transform: translateY(0); } 33.33% { opacity: 1; transform: translateY(-46px); animation-timing-function: step-end; } 97.92% { opacity: 1; transform: translateY(46px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes fig0 { 0%, 46.88% { opacity: 1; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-46px); animation-timing-function: step-end; } 96.88% { opacity: 1; transform: translateY(46px); } 100% { opacity: 1; transform: translateY(0); } }
     .f1 { animation-name: fig1; }
-    @keyframes fig1 { 0%, 31.25% { opacity: 1; transform: translateY(46px); } 33.33%, 64.58% { opacity: 1; transform: translateY(0); } 66.67%, 100% { opacity: 1; transform: translateY(-46px); } }
-    .f2 { animation-name: fig2; }
-    @keyframes fig2 { 0%, 64.58% { opacity: 1; transform: translateY(46px); } 66.67%, 97.92% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(-46px); } }
+    @keyframes fig1 { 0%, 46.88% { opacity: 1; transform: translateY(46px); } 50%, 96.88% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(-46px); } }
     @media (prefers-reduced-motion: reduce) { .fg { animation: none !important; } }
   </style>
 </defs>
@@ -39,18 +37,17 @@
 <rect x="3.5" y="3.5" width="403" height="213" rx="10" fill="url(#bg)" stroke="#30363d"/>
 <rect x="4" y="4" width="402" height="212" rx="9.5" fill="url(#dots)" mask="url(#m)"/>
 
-<text x="23" y="44" class="sans name">swarm-skills</text>
+<text x="23" y="44" class="sans name">Swarm Skills</text>
 <text x="23" y="65" class="sans tag">Review and audit skills for AI agents</text>
 <g clip-path="url(#win)">
-<g class="fg f0"><text x="387" y="49" class="sans fig">7</text><text x="387" y="65" class="mono cap">SKILLS</text></g>
-<g class="fg f1"><text x="387" y="49" class="sans fig">9/10</text><text x="387" y="65" class="mono cap">DEFAULT GATE</text></g>
-<g class="fg f2"><text x="387" y="49" class="sans fig">3</text><text x="387" y="65" class="mono cap">EVAL SUITES</text></g>
+<g class="fg f0"><text x="387" y="49" class="sans fig">42,000+</text><text x="387" y="65" class="mono cap">STAR COLLECTION</text></g>
+<g class="fg f1"><text x="387" y="49" class="sans fig">2</text><text x="387" y="65" class="mono cap">SKILLS IN IT</text></g>
 </g>
 <line x1="23" y1="82" x2="387" y2="82" stroke="#21262d"/>
 
-<circle cx="28" cy="103" r="2.5" fill="#3fb950"/><text x="40" y="107.5" class="sans fact">A fresh critic scores every change out of 10</text>
-<circle cx="28" cy="126" r="2.5" fill="#3fb950"/><text x="40" y="130.5" class="sans fact">Built as sole author, with an eval harness</text>
-<circle cx="28" cy="149" r="2.5" fill="#3fb950"/><text x="40" y="153.5" class="sans fact">Two audits merged into GitHub's awesome-copilot</text>
+<circle cx="28" cy="103" r="2.5" fill="#3fb950"/><text x="40" y="107.5" class="sans fact">Two are part of GitHub's own awesome-copilot</text>
+<circle cx="28" cy="126" r="2.5" fill="#3fb950"/><text x="40" y="130.5" class="sans fact">A fresh critic scores every change out of 10</text>
+<circle cx="28" cy="149" r="2.5" fill="#3fb950"/><text x="40" y="153.5" class="sans fact">I wrote them, with evals that test them</text>
 
 <rect x="23" y="173" width="98" height="24" rx="12" fill="#21262d"/><text x="72.0" y="189" class="mono chip">Agent skills</text><rect x="128" y="173" width="52" height="24" rx="12" fill="#21262d"/><text x="154.0" y="189" class="mono chip">Evals</text><rect x="187" y="173" width="105" height="24" rx="12" fill="#21262d"/><text x="239.5" y="189" class="mono chip">npx installer</text>
 <path d="M376 190 L386 180 M378.5 180 H386 V187.5" fill="none" stroke="#9198a1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>

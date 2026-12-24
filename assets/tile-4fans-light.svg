@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 220" width="410" height="220" role="img" aria-labelledby="t d">
 <title id="t">4Fans</title>
-<desc id="d">4Fans. Football fan community, live at 4fans.club. 3,200+ tests, 238 clubs, 18 feature modules. Live scores for 125 competitions. 160+ API endpoints, 86 reversible migrations. Built solo over 14 months, and I run it. Stack: FastAPI, PostgreSQL, Playwright, Railway.</desc>
+<desc id="d">4Fans. Football fan community, live at 4fans.club. 4,900+ tests, 240+ endpoints and pages, 65 database tables. AI writes the club news, code checks the facts. Live scores for 125 competitions. I built it alone, every layer, and I run it. Stack: FastAPI, PostgreSQL, Playwright, Railway.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#ffffff"/>
@@ -42,15 +42,15 @@
 <text x="23" y="44" class="sans name">4Fans</text>
 <text x="23" y="65" class="sans tag">Football fan community, live at 4fans.club</text>
 <g clip-path="url(#win)">
-<g class="fg f0"><text x="387" y="49" class="sans fig">3,200+</text><text x="387" y="65" class="mono cap">TESTS</text></g>
-<g class="fg f1"><text x="387" y="49" class="sans fig">238</text><text x="387" y="65" class="mono cap">CLUBS</text></g>
-<g class="fg f2"><text x="387" y="49" class="sans fig">18</text><text x="387" y="65" class="mono cap">FEATURE MODULES</text></g>
+<g class="fg f0"><text x="387" y="49" class="sans fig">4,900+</text><text x="387" y="65" class="mono cap">TESTS</text></g>
+<g class="fg f1"><text x="387" y="49" class="sans fig">240+</text><text x="387" y="65" class="mono cap">ENDPOINTS AND PAGES</text></g>
+<g class="fg f2"><text x="387" y="49" class="sans fig">65</text><text x="387" y="65" class="mono cap">DATABASE TABLES</text></g>
 </g>
 <line x1="23" y1="82" x2="387" y2="82" stroke="#e4e8ec"/>
 
-<circle cx="28" cy="103" r="2.5" fill="#1a7f37"/><text x="40" y="107.5" class="sans fact">Live scores for 125 competitions</text>
-<circle cx="28" cy="126" r="2.5" fill="#1a7f37"/><text x="40" y="130.5" class="sans fact">160+ API endpoints, 86 reversible migrations</text>
-<circle cx="28" cy="149" r="2.5" fill="#1a7f37"/><text x="40" y="153.5" class="sans fact">Built solo over 14 months, and I run it</text>
+<circle cx="28" cy="103" r="2.5" fill="#1a7f37"/><text x="40" y="107.5" class="sans fact">AI writes the club news, code checks the facts</text>
+<circle cx="28" cy="126" r="2.5" fill="#1a7f37"/><text x="40" y="130.5" class="sans fact">Live scores for 125 competitions</text>
+<circle cx="28" cy="149" r="2.5" fill="#1a7f37"/><text x="40" y="153.5" class="sans fact">I built it alone, every layer, and I run it</text>
 
 <rect x="23" y="173" width="65" height="24" rx="12" fill="#eaeef2"/><text x="55.5" y="189" class="mono chip">FastAPI</text><rect x="95" y="173" width="85" height="24" rx="12" fill="#eaeef2"/><text x="137.5" y="189" class="mono chip">PostgreSQL</text><rect x="187" y="173" width="85" height="24" rx="12" fill="#eaeef2"/><text x="229.5" y="189" class="mono chip">Playwright</text><rect x="279" y="173" width="65" height="24" rx="12" fill="#eaeef2"/><text x="311.5" y="189" class="mono chip">Railway</text>
 <path d="M376 190 L386 180 M378.5 180 H386 V187.5" fill="none" stroke="#59636e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
