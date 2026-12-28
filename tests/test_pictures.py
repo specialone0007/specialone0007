@@ -1,7 +1,8 @@
 """Keeps the README, tools/draw_pictures.py and the saved pictures in step. Run: python -m unittest discover -s tests
 
-It needs no browser. The words in a picture are saved as shapes, so their place and colour are compared here and not their
-letters. The title and the description, which repeat most of the words, are compared in full.
+It needs no browser. The words in a picture are saved as shapes, so only the number, the order and the colour of its texts are
+compared, not their letters, size or place. Draw a picture again after you move or change a text in it. The title and the
+description, which repeat most of the words, are compared in full.
 """
 import re
 import sys
@@ -30,7 +31,7 @@ def pictures():
 
 
 def without_letters(code):
-    """The lines of a picture. Only a text starts its path with a small m, and its letters are left out."""
+    """The lines of a picture. Only a text starts its path with a small m, and the path holds its letters, size and place."""
     return re.sub(r'd="(m[^"]*)?"', 'd=""', code).splitlines()
 
 
