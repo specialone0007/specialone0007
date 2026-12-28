@@ -253,7 +253,7 @@ TILES = {
     "vault-sdk": ("Vault SDK", lock_icon, "Secrets manager for AI agents", "I own the 50+ pages of docs, the skill",
                   "for coding agents and the npm release.", "Documentation, npm, agent skills", True),
     "subtitle-it": ("Subtitle It", film_icon, "Turkish subtitles for any film", "They sound like people talking.",
-                    "6,500+ downloads across 35 films.", "Claude Code, Python, ffmpeg", True),
+                    "17,000+ downloads across 68 films.", "Claude Code, Python, ffmpeg", True),
     "skills": ("Skills", skills_icon, "Agent skills for daily work", "PR Critic has a fresh agent review every",
                "pull request and score it out of ten.", "Claude Code, Codex, Cursor", True),
 }

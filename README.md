@@ -57,7 +57,7 @@ I design, build and run Swarm's AI products, from the architecture to the billin
 4Fans is a football community with daily club news and live scores for 125 competitions. I built every layer of it alone, and I run it. More than 4,900 automated tests stand behind it.
 
 <p>
-  <a href="https://github.com/specialone0007/subtitle-it"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-subtitle-it-narrow.svg"><img src=".github/assets/tile-subtitle-it-wide.svg" alt="Subtitle It, Turkish subtitles for any film. They sound like people talking. 6,500+ downloads across 35 films. Claude Code, Python, ffmpeg."></picture></a><!--
+  <a href="https://github.com/specialone0007/subtitle-it"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-subtitle-it-narrow.svg"><img src=".github/assets/tile-subtitle-it-wide.svg" alt="Subtitle It, Turkish subtitles for any film. They sound like people talking. 17,000+ downloads across 68 films. Claude Code, Python, ffmpeg."></picture></a><!--
   --><a href="https://github.com/specialone0007/skills"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-skills-narrow.svg"><img src=".github/assets/tile-skills-wide.svg" alt="Skills, agent skills for daily work. PR Critic has a fresh agent review every pull request and score it out of ten. Claude Code, Codex, Cursor."></picture></a>
 </p>
 
