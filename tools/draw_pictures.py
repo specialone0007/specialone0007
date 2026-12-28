@@ -3,15 +3,14 @@
 Without a name it draws all of them into .github/assets/, each as <name>-wide.svg and <name>-narrow.svg (for phones), and a
 PNG of each into tools/look/ to check it by. The colours, the shapes, the rules and what the script needs stand in kit.py.
 
-The README has a header, two diagrams, a title for each part, a tile for each product, a card for each study project
-and a button for each link. A tile is larger than the kit's card: two stand in a row. It has the red arrow only when it
-leads somewhere.
+The README has a header, three pictures, a title for each part, a tile for each project and a button for each link. A tile is
+larger than the kit's card: two stand in a row. It has the red arrow only when it leads somewhere.
 """
 from __future__ import annotations
 
 from pathlib import Path
 
-from kit import (LIGHT_GREY, PAGE, RED, SOFT_WHITE, TITLE, WHITE, Icon, PICTURES, Picture, button, card, go, mix, panel,
+from kit import (LIGHT_GREY, PAGE, RED, SOFT_WHITE, TITLE, WHITE, Icon, PICTURES, Picture, button, go, mix, panel,
                  picture, run, section)
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +34,38 @@ def header() -> Pair:
     narrow.text(24, 112, title, 44, weight=700, font=TITLE)
     narrow.text(24, 145, "AI products, from MVP to production", 17.5, weight=500)
     narrow.text(24, 171, "Senior Full Stack Engineer in Istanbul", 16, LIGHT_GREY)
+    return wide, narrow
+
+
+# A number, the words under it, and the shorter ones for a phone.
+PROOF = (("$10M+", "license sale whose prize", "draws run on my engine", "license sale, draws run by my engine"),
+         ("42,000+", "stars on GitHub\u2019s collection", "that has two of my skills", "stars on a collection with my skills"),
+         ("17,000+", "downloads of subtitles made", "with my open-source plugin", "downloads of my plugin\u2019s subtitles"),
+         ("11,000+", "beta users on AgentXYZ,", "whose backend I built", "beta users on a backend I built"),
+         ("20+", "client launches where I led", "the software architecture", "launches where I led architecture"),
+         ("#1", "in Computer Science at", "Sabanc\u0131, with a 3.99 GPA", "in Computer Science, with a 3.99 GPA"))
+
+
+@picture
+def in_numbers() -> Pair:
+    title = "My Work in Numbers"
+    desc = f"{title}: " + ". ".join(f"{number} {first} {second}" for number, first, second, _ in PROOF) + "."
+
+    wide = Picture(900, 330, title, desc)
+    wide.heading(title)
+    narrow = Picture(376, 604, title, desc)
+    narrow.heading(title)
+    for i, (number, first, second, short) in enumerate(PROOF):
+        words = (WHITE, 500) if i == 0 else (LIGHT_GREY, 400)
+        x, y = 36 + 280 * (i % 3), 72 + 120 * (i // 3)
+        (wide.step if i else wide.main)(x, y, 268, 108)
+        wide.text(x + 24, y + 40, number, 30, weight=700, font=TITLE)
+        wide.text(x + 24, y + 67, first, 16, *words)
+        wide.text(x + 24, y + 89, second, 16, *words)
+        y = 72 + 85 * i
+        (narrow.step if i else narrow.main)(24, y, 328, 75)
+        narrow.text(48, y + 36, number, 28, weight=700, font=TITLE)
+        narrow.text(48, y + 60, short, 16, *words)
     return wide, narrow
 
 
@@ -84,41 +115,23 @@ def demo_to_product() -> Pair:
 
 
 def club_news() -> Pair:
-    title = "How an Article Gets Published"
-    desc = ("On 4Fans, AI writes the club news from its sources. Code checks the facts, and a second AI "
-            "reads every sentence. One that fails is fixed once or cut. What is left is published.")
-    steps = (("AI writes", "from its sources"), ("Code checks", "the facts"), ("AI reviews", "every sentence"))
-    last, out = ("Published", "every day"), ("A sentence that fails", "is fixed once, or it is cut")
+    title = "An AI Newsroom That Checks Itself"
+    desc = "On 4Fans, AI writes the club news, code and a second AI check it, and it is published every day."
+    steps = (("AI writes", "the club news"), ("Code and AI check", "every fact"), ("Published", "every day"))
 
-    wide = Picture(900, 270, title, desc)
+    wide = Picture(900, 176, title, desc)
     wide.heading(title)
-    for i, (name, what) in enumerate((*steps, last)):
-        x, main = 36 + 216 * i, i == len(steps)
-        (wide.main if main else wide.step)(x, 72, 180, 66)
-        wide.text(x + 24, 100, name, 19, weight=700, font=TITLE)
-        wide.text(x + 24, 123, what, 16, WHITE if main else LIGHT_GREY, 500 if main else 400)
+    narrow = Picture(376, 372, title, desc)
+    narrow.heading(title)
+    for i, (name, what) in enumerate(steps):
+        x, y, main = 36 + 288 * i, 72 + 94 * i, i == 2
+        for p, left, top, w in ((wide, x, 72, 252), (narrow, 24, y, 328)):
+            (p.main if main else p.step)(left, top, w, 66)
+            p.text(left + 24, top + 28, name, 19, weight=700, font=TITLE)
+            p.text(left + 24, top + 51, what, 17, WHITE if main else LIGHT_GREY, 500 if main else 400)
         if i:
             wide.arrow(x - 30, 105, x - 4, 105)
-    for x in (342, 558):
-        wide.arrow(x, 144, x, 170)
-    wide.step(252, 174, 396, 66)
-    wide.text(276, 202, out[0], 19, weight=700, font=TITLE)
-    wide.text(276, 225, out[1], 16, LIGHT_GREY)
-
-    narrow = Picture(376, 488, title, desc)
-    narrow.heading(title)
-    for i, (name, what) in enumerate((*steps, last)):
-        y, main = 72 + 100 * i, i == len(steps)
-        (narrow.main if main else narrow.step)(24, y, 176, 66)
-        narrow.text(48, y + 28, name, 19, weight=700, font=TITLE)
-        narrow.text(48, y + 51, what, 16, WHITE if main else LIGHT_GREY, 500 if main else 400)
-        if i:
-            narrow.arrow(112, y - 28, 112, y - 4)
-    for y in (205, 305):
-        narrow.arrow(206, y, 228, y)
-    narrow.step(232, 172, 120, 166)
-    for y, words in zip((214, 238, 262, 286, 310), ("a sentence", "that fails", "is fixed", "once, or", "it is cut")):
-        narrow.text(256, y, words, 16, LIGHT_GREY)
+            narrow.arrow(188, y - 24, 188, y - 4)
     return wide, narrow
 
 
@@ -220,60 +233,73 @@ def image_icon(p: Picture, x: float, y: float) -> None:
 
 # The tiles, titles, cards and buttons
 
-def tile(name: str, icon: Icon, kind: str, first: str, second: str, small: str, leads: bool) -> Pair:
+def tile(name: str, icon: Icon, kind: str, lines: tuple[str, ...], small: str, leads: bool) -> Pair:
     """The wide one stands two in a row, and the narrow one is a row of its own. The space to the next one is part of the
     wide picture. Two take 822 of the 823 that GitHub's text is wide on a screen of 1280."""
     drawn = []
     for width in (405, 376):
-        p = Picture(width, 184, name, f"{name}, {kind}. {first} {second}", edge=20)
+        last = 105 + 23 * (len(lines) - 1) + (32 if small else 0)
+        p = Picture(width, last + 24, name, f"{name}, {kind}. {' '.join(lines)}", edge=20)
         icon(p, 24, 24)
         p.text(96, 43, name, 21, weight=700, font=TITLE)
         p.text(96, 67, kind, 16, LIGHT_GREY)
-        p.text(24, 105, first, 17, weight=500)
-        p.text(24, 128, second, 17, weight=500)
-        p.text(24, 160, small, 16, LIGHT_GREY)
+        for i, words in enumerate(lines):
+            p.text(24, 105 + 23 * i, words, 17, weight=500)
+        if small:
+            p.text(24, last, small, 16, LIGHT_GREY)
         if leads:
-            go(p, width - 24, 154.5)
+            go(p, width - 24, last - 5.5)
         drawn.append(p)
     drawn[0].width += 6
     return drawn[0], drawn[1]
 
 
 TILES = {
-    "43": ("43", forecasters_icon, "AI prediction platform", "24 AI forecasters predict real events",
-           "and show the evidence behind each one.", "Next.js, TypeScript, PostgreSQL, Python", False),
-    "eclipse-fm": ("Eclipse FM", music_icon, "AI music platform", "You and a team of AI agents write music",
-                   "as live code, checked before it is saved.", "React, Express, Python, pgvector", True),
-    "sweep": ("SWEEP", tasks_icon, "Runs Swarm\u2019s engineering", "Team calls become GitHub-linked tasks",
-              "for people and coding agents.", "Next.js, Bun, PostgreSQL, MCP", False),
-    "license-sale": ("Agent License Sale", ticket_icon, "10,000+ sold for $10M+", "My engine picks the prize winners, and",
-                     "every draw can be replayed and proven.", "Python, FastAPI, PostgreSQL, Redis", False),
-    "swarm-skills": ("Swarm Skills", review_icon, "Code reviews for coding agents", "Two are in GitHub\u2019s awesome-copilot,",
-                     "a collection with 42,000+ stars.", "Agent skills, evals", True),
-    "vault-sdk": ("Vault SDK", lock_icon, "Secrets manager for AI agents", "I own the 50+ pages of docs, the skill",
-                  "for coding agents and the npm release.", "Documentation, npm, agent skills", True),
-    "subtitle-it": ("Subtitle It", film_icon, "Turkish subtitles for any film", "They sound like people talking.",
-                    "17,000+ downloads across 68 films.", "Claude Code, Python, ffmpeg", True),
-    "skills": ("Skills", skills_icon, "Agent skills for daily work", "PR Critic has a fresh agent review every",
-               "pull request and score it out of ten.", "Claude Code, Codex, Cursor", True),
+    "43": ("43", forecasters_icon, "AI prediction platform",
+           ("24 AI forecasters, with evidence for every", "call. From prototype to billable SaaS."),
+           "Next.js, TypeScript, PostgreSQL, Python", False),
+    "eclipse-fm": ("Eclipse FM", music_icon, "AI music platform",
+                   ("Five AI agents compose live with you.", "I built it end to end, billing included."),
+                   "React, Express, Python, pgvector", True),
+    "sweep": ("SWEEP", tasks_icon, "Runs Swarm\u2019s engineering",
+              ("Turns team calls into tasks for people and", "AI agents. 1,800+ tests, 100% coverage."),
+              "Next.js, Bun, PostgreSQL, MCP", False),
+    "license-sale": ("Agent License Sale", ticket_icon, "10,000+ licenses sold for $10M+",
+                     ("My engine picks the winners of its live", "draws, and every draw can be proven."),
+                     "Python, FastAPI, PostgreSQL, Redis", False),
+    "swarm-skills": ("Swarm Skills", review_icon, "Code reviews for coding agents",
+                     ("Two are in GitHub\u2019s own awesome-copilot,", "a collection with 42,000+ stars."),
+                     "Agent skills, evals", True),
+    "vault-sdk": ("Vault SDK", lock_icon, "Secrets manager for AI agents",
+                  ("I own its developer experience: 50+ pages", "of docs, the agent skill, the npm release."),
+                  "Documentation, npm, agent skills", True),
+    "subtitle-it": ("Subtitle It", film_icon, "Turkish subtitles for any film",
+                    ("They sound like people talking.", "17,000+ downloads across 68 films."),
+                    "Claude Code, Python, ffmpeg", True),
+    "skills": ("Skills", skills_icon, "Agent skills for daily work",
+               ("PR Critic has a fresh agent review every", "pull request and score it out of ten."),
+               "Claude Code, Codex, Cursor", True),
+    # From the university, each under the name of its repository
+    "phishing-detection": ("Phishing Detection", hook_icon, "Machine learning, Python",
+                           ("Eight classifiers on 11,055 websites",), "", True),
+    "vertex-cover": ("Vertex Cover", graph_icon, "Algorithms, C++17", ("Proven within twice the optimum",), "", True),
+    "football-visualization": ("Football Visualization", pitch_icon, "Data visualization, Python",
+                               ("Shot maps and xG from real matches",), "", True),
+    "micro-topic-labelling": ("Micro-Topic Labelling", order_icon, "Active learning, Python",
+                              ("Six ways to ask an expert less",), "", True),
+    "wsn-game-theory": ("WSN Game Theory", signal_icon, "Wireless security, NumPy",
+                        ("When jamming a network pays off",), "", True),
+    "interfacegan-blendgan": ("InterFaceGAN \u00d7 BlendGAN", image_icon, "Generative AI, face editing",
+                              ("Edits a face, then turns it into art",), "", True),
 }
-SECTIONS = {"swarm": "At Swarm Network", "own": "On My Own", "before": "Before Swarm", "study": "Study Projects"}
-CARDS = {
-    "phishing": ("Phishing", hook_icon, "Eight classifiers that spot", "a phishing website", "Spots a phishing website"),
-    "vertex-cover": ("Vertex Cover", graph_icon, "A fast approximation in", "C++, with fuzz tests", "A fast approximation in C++"),
-    "football-data": ("Football Data", pitch_icon, "Shot maps and xG charts", "from match events", "Shot maps and xG charts"),
-    "topic-order": ("Topic Order", order_icon, "Which topic comes first,", "in few expert questions", "Which topic comes first"),
-    "jamming-game": ("Jamming Game", signal_icon, "Attackers in a wireless", "network, as a game", "Attacks on a wireless network"),
-    "face-editing": ("Face Editing", image_icon, "Edits a face, then turns", "it into a painting", "Edits a face, then paints it"),
-}
-BUTTONS = {"linkedin": ("LinkedIn", 125), "email": ("Email", 104), "swarm-network": ("Swarm Network", 181)}
+SECTIONS = {"swarm": "At Swarm Network", "own": "On My Own", "before": "Before Swarm", "research": "Research and Algorithms"}
+BUTTONS = {"linkedin": ("LinkedIn", 125), "email": ("Email", 104), "swarm-network": ("Swarm Network", 181),
+           "read-the-paper": ("Read the Paper", 175)}
 
 for name, parts in TILES.items():
     PICTURES[f"tile-{name}"] = lambda parts=parts: tile(*parts)
 for name, words in SECTIONS.items():
     PICTURES[f"section-{name}"] = lambda words=words: section(words)
-for name, parts in CARDS.items():
-    PICTURES[f"card-{name}"] = lambda parts=parts: card(*parts)
 for name, parts in BUTTONS.items():
     PICTURES[f"button-{name}"] = lambda parts=parts: button(*parts)
 

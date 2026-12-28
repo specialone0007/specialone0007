@@ -5,12 +5,19 @@
   </picture>
 </p>
 
-I'm Furkan Reha Tutas, a senior full stack engineer with five years of experience, mainly in Python, TypeScript, React and Node.js. A demo is the easy part. My work is what comes after it, so that people can rely on an AI product and pay for it. Today I do that at Swarm Network.
+I'm Furkan Reha Tutas, a senior full stack engineer who takes AI products from MVP to production. At Swarm Network I built three of them: a prediction platform, a music platform where AI agents compose with you, and the system that the company's own engineering runs on. I have five years of experience, mainly in Python, TypeScript, React and Node.js.
 
 <p>
   <a href="https://www.linkedin.com/in/furkanreha"><img src=".github/assets/button-linkedin.svg" height="40" alt="LinkedIn"></a>
   <a href="mailto:tutasfurkanreha@gmail.com"><img src=".github/assets/button-email.svg" height="40" alt="Email"></a>
   <a href="https://swarmnetwork.ai"><img src=".github/assets/button-swarm-network.svg" height="40" alt="Swarm Network"></a>
+</p>
+
+<p>
+  <picture>
+    <source media="(max-width: 640px)" srcset=".github/assets/in-numbers-narrow.svg">
+    <img src=".github/assets/in-numbers-wide.svg" width="100%" alt="My Work in Numbers: $10M+ license sale whose prize draws run on my engine. 42,000+ stars on GitHub's collection that has two of my skills. 17,000+ downloads of subtitles made with my open-source plugin. 11,000+ beta users on AgentXYZ, whose backend I built. 20+ client launches where I led the software architecture. #1 in Computer Science at Sabancı, with a 3.99 GPA.">
+  </picture>
 </p>
 
 <p>
@@ -30,12 +37,12 @@ I'm Furkan Reha Tutas, a senior full stack engineer with five years of experienc
 I design, build and run Swarm's AI products, from the architecture to the billing. I own 43 and SWEEP end to end, and I built Eclipse FM end to end. A red arrow opens the product or its docs.
 
 <p>
-  <picture><source media="(max-width: 640px)" srcset=".github/assets/tile-43-narrow.svg"><img src=".github/assets/tile-43-wide.svg" alt="43, an AI prediction platform. 24 AI forecasters predict real events and show the evidence behind each one. Next.js, TypeScript, PostgreSQL, Python."></picture><!--
-  --><a href="https://try-eclipse.fm"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-eclipse-fm-narrow.svg"><img src=".github/assets/tile-eclipse-fm-wide.svg" alt="Eclipse FM, an AI music platform. You and a team of AI agents write music as live code, checked before it is saved. React, Express, Python, pgvector."></picture></a><!--
-  --><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-sweep-narrow.svg"><img src=".github/assets/tile-sweep-wide.svg" alt="SWEEP, the system that runs Swarm's engineering. Team calls become GitHub-linked tasks for people and coding agents. Next.js, Bun, PostgreSQL, MCP."></picture><!--
-  --><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-license-sale-narrow.svg"><img src=".github/assets/tile-license-sale-wide.svg" alt="Agent License Sale, 10,000+ licenses sold for $10M+. My engine picks the prize winners, and every draw can be replayed and proven. Python, FastAPI, PostgreSQL, Redis."></picture><!--
-  --><a href="https://github.com/github/awesome-copilot/pull/2951"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-swarm-skills-narrow.svg"><img src=".github/assets/tile-swarm-skills-wide.svg" alt="Swarm Skills, code reviews for coding agents. Two are in GitHub's awesome-copilot, a collection with 42,000+ stars. Agent skills, evals."></picture></a><!--
-  --><a href="https://docs.tryvault.xyz"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-vault-sdk-narrow.svg"><img src=".github/assets/tile-vault-sdk-wide.svg" alt="Vault SDK, a secrets manager for AI agents. I own the 50+ pages of docs, the skill for coding agents and the npm release."></picture></a>
+  <picture><source media="(max-width: 640px)" srcset=".github/assets/tile-43-narrow.svg"><img src=".github/assets/tile-43-wide.svg" alt="43, an AI prediction platform. 24 AI forecasters, with evidence for every call. From prototype to billable SaaS. Next.js, TypeScript, PostgreSQL, Python."></picture><!--
+  --><a href="https://try-eclipse.fm"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-eclipse-fm-narrow.svg"><img src=".github/assets/tile-eclipse-fm-wide.svg" alt="Eclipse FM, an AI music platform. Five AI agents compose live with you. I built it end to end, billing included. React, Express, Python, pgvector."></picture></a><!--
+  --><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-sweep-narrow.svg"><img src=".github/assets/tile-sweep-wide.svg" alt="SWEEP, the system that runs Swarm's engineering. Turns team calls into tasks for people and AI agents. 1,800+ tests, 100% coverage. Next.js, Bun, PostgreSQL, MCP."></picture><!--
+  --><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-license-sale-narrow.svg"><img src=".github/assets/tile-license-sale-wide.svg" alt="Agent License Sale, 10,000+ licenses sold for $10M+. My engine picks the winners of its live draws, and every draw can be proven. Python, FastAPI, PostgreSQL, Redis."></picture><!--
+  --><a href="https://github.com/github/awesome-copilot/pull/2951"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-swarm-skills-narrow.svg"><img src=".github/assets/tile-swarm-skills-wide.svg" alt="Swarm Skills, code reviews for coding agents. Two are in GitHub's own awesome-copilot, a collection with 42,000+ stars. Agent skills, evals."></picture></a><!--
+  --><a href="https://docs.tryvault.xyz"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-vault-sdk-narrow.svg"><img src=".github/assets/tile-vault-sdk-wide.svg" alt="Vault SDK, a secrets manager for AI agents. I own its developer experience: 50+ pages of docs, the agent skill, the npm release."></picture></a>
 </p>
 
 <p id="on-my-own">
@@ -49,12 +56,12 @@ I design, build and run Swarm's AI products, from the architecture to the billin
   <a href="https://4fans.club">
     <picture>
       <source media="(max-width: 640px)" srcset=".github/assets/four-fans-narrow.svg">
-      <img src=".github/assets/four-fans-wide.svg" width="100%" alt="4Fans: How an Article Gets Published. AI writes the club news from its sources. Code checks the facts, and a second AI reads every sentence. One that fails is fixed once or cut. What is left is published.">
+      <img src=".github/assets/four-fans-wide.svg" width="100%" alt="4Fans: An AI Newsroom That Checks Itself. AI writes the club news, code and a second AI check it, and it is published every day.">
     </picture>
   </a>
 </p>
 
-4Fans is a football community with daily club news and live scores for 125 competitions. I built every layer of it alone, and I run it. More than 4,900 automated tests stand behind it.
+4Fans is a football community that I built and run alone, every layer of it: 240+ API endpoints and pages, a 65-table database, the security and the AI newsroom. Live scores follow 125 competitions, and 4,900+ automated tests stand behind it.
 
 <p>
   <a href="https://github.com/specialone0007/subtitle-it"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-subtitle-it-narrow.svg"><img src=".github/assets/tile-subtitle-it-wide.svg" alt="Subtitle It, Turkish subtitles for any film. They sound like people talking. 17,000+ downloads across 68 films. Claude Code, Python, ffmpeg."></picture></a><!--
@@ -68,25 +75,31 @@ I design, build and run Swarm's AI products, from the architecture to the billin
   </picture>
 </p>
 
-- **AgentXYZ**, Backend Engineer (AI Agents). I built the backend behind an AI trading terminal with 28 AI agents. The product won an AI agent hackathon against 130+ teams, raised $625K and reached 11,000+ beta users.
-- **CodeCraft Group / DVerse**, Lead Solutions Architect. I led software architecture across 20+ client launches, from the system design to the code review and the smart contract audit.
-- **Seedify**, Software Engineer (Tokenomics Tooling). I built the simulation engine behind the incubation program. 20+ projects were designed and tested on it before they went to market.
-- **Sabancı University**, Teaching Assistant. I graduated first in Computer Science in 2020 with a GPA of 3.99/4.00, and taught C++, Data Structures, Algorithms and AI for six years.
+- **AgentXYZ**, Backend Engineer (AI Agents). I built the backend that 28 AI agents ran on, covering eight blockchains, Telegram and X. The product won an AI agent hackathon against 130+ teams, raised $625K and reached 11,000+ beta users.
+- **CodeCraft Group / DVerse**, Lead Solutions Architect. I led software architecture across 20+ launches at a firm whose clients have raised $120M+, from the system design to the smart contract audits.
+- **Seedify**, Software Engineer (Tokenomics Tooling). I built the simulation engine behind the incubation program of one of the largest launchpads for Web3 gaming and AI. 20+ projects were designed and tested on it before they went to market.
+- **Sabancı University**, Teaching Assistant. I graduated first in Computer Science and second in the whole Faculty of Engineering, with a GPA of 3.99/4.00. I taught C++, Data Structures, Algorithms and AI for six years.
 
-<p id="study-projects">
+<p id="research-and-algorithms">
   <picture>
-    <source media="(max-width: 640px)" srcset=".github/assets/section-study-narrow.svg">
-    <img src=".github/assets/section-study-wide.svg" width="100%" alt="Study Projects">
+    <source media="(max-width: 640px)" srcset=".github/assets/section-research-narrow.svg">
+    <img src=".github/assets/section-research-wide.svg" width="100%" alt="Research and Algorithms">
   </picture>
 </p>
 
-My projects from Sabancı University, public here with their reports. I rewrote five of them in 2026 as tested packages. Where I worked with classmates, the project names them.
+I co-authored a paper on classifying 11 tumor types from genome data that stays encrypted the whole time. We built it for iDASH 2020, an international competition with teams from Samsung, Alibaba and Seoul National University.
 
 <p>
-  <a href="https://github.com/specialone0007/detectingPhishingWebsites"><picture><source media="(max-width: 640px)" srcset=".github/assets/card-phishing-narrow.svg"><img src=".github/assets/card-phishing-wide.svg" alt="Phishing: eight classifiers that spot a phishing website"></picture></a><!--
-  --><a href="https://github.com/specialone0007/vertexCover"><picture><source media="(max-width: 640px)" srcset=".github/assets/card-vertex-cover-narrow.svg"><img src=".github/assets/card-vertex-cover-wide.svg" alt="Vertex Cover: a fast approximation in C++, with fuzz tests"></picture></a><!--
-  --><a href="https://github.com/specialone0007/footballDataVisualization"><picture><source media="(max-width: 640px)" srcset=".github/assets/card-football-data-narrow.svg"><img src=".github/assets/card-football-data-wide.svg" alt="Football Data: shot maps and xG charts from match events"></picture></a><!--
-  --><a href="https://github.com/specialone0007/labelMicroTopicRelationships"><picture><source media="(max-width: 640px)" srcset=".github/assets/card-topic-order-narrow.svg"><img src=".github/assets/card-topic-order-wide.svg" alt="Topic Order: which topic comes first, in few expert questions"></picture></a><!--
-  --><a href="https://github.com/specialone0007/wsnGameTheory"><picture><source media="(max-width: 640px)" srcset=".github/assets/card-jamming-game-narrow.svg"><img src=".github/assets/card-jamming-game-wide.svg" alt="Jamming Game: attackers in a wireless network, as a game"></picture></a><!--
-  --><a href="https://github.com/specialone0007/transferCapabilitiesOfBlendganByLeveragingInterfacegan"><picture><source media="(max-width: 640px)" srcset=".github/assets/card-face-editing-narrow.svg"><img src=".github/assets/card-face-editing-wide.svg" alt="Face Editing: edits a face, then turns it into a painting"></picture></a>
+  <a href="https://arxiv.org/abs/2110.11446"><img src=".github/assets/button-read-the-paper.svg" height="40" alt="Read the Paper"></a>
+</p>
+
+The projects below come from my years at Sabancı University. I rewrote five of them in 2026 as tested packages. Where I worked with classmates, the project names them.
+
+<p>
+  <a href="https://github.com/specialone0007/detectingPhishingWebsites"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-phishing-detection-narrow.svg"><img src=".github/assets/tile-phishing-detection-wide.svg" alt="Phishing Detection: eight classifiers on 11,055 websites. Machine learning, Python."></picture></a><!--
+  --><a href="https://github.com/specialone0007/vertexCover"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-vertex-cover-narrow.svg"><img src=".github/assets/tile-vertex-cover-wide.svg" alt="Vertex Cover: proven within twice the optimum. Algorithms, C++17."></picture></a><!--
+  --><a href="https://github.com/specialone0007/footballDataVisualization"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-football-visualization-narrow.svg"><img src=".github/assets/tile-football-visualization-wide.svg" alt="Football Visualization: shot maps and xG from real matches. Data visualization, Python."></picture></a><!--
+  --><a href="https://github.com/specialone0007/labelMicroTopicRelationships"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-micro-topic-labelling-narrow.svg"><img src=".github/assets/tile-micro-topic-labelling-wide.svg" alt="Micro-Topic Labelling: six ways to ask an expert less. Active learning, Python."></picture></a><!--
+  --><a href="https://github.com/specialone0007/wsnGameTheory"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-wsn-game-theory-narrow.svg"><img src=".github/assets/tile-wsn-game-theory-wide.svg" alt="WSN Game Theory: when jamming a network pays off. Wireless security, NumPy."></picture></a><!--
+  --><a href="https://github.com/specialone0007/transferCapabilitiesOfBlendganByLeveragingInterfacegan"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-interfacegan-blendgan-narrow.svg"><img src=".github/assets/tile-interfacegan-blendgan-wide.svg" alt="InterFaceGAN × BlendGAN: edits a face, then turns it into art. Generative AI, face editing."></picture></a>
 </p>
