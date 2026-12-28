@@ -1,7 +1,7 @@
 """The pictures of the profile page: python tools/draw_pictures.py [name ...]
 
-Without a name it draws all of them into .github/assets/, each as <name>-wide.svg and <name>-narrow.svg (for phones), and a
-PNG of each into tools/look/ to check it by. The colours, the shapes, the rules and what the script needs stand in kit.py.
+Without a name it draws all of them into .github/assets/, each as <name>-wide.svg and <name>-narrow.svg (for phones), and
+a PNG of each into tools/look/ to check it by. A button has one version, <name>.svg. The colours, the shapes, the rules and what the script needs stand in kit.py.
 
 The README has a header, three pictures, a title for each part, a tile for each project and a button for each link. A tile is
 larger than the kit's card: two stand in a row. It has the red arrow only when it leads somewhere.
@@ -279,7 +279,7 @@ TILES = {
     "skills": ("Skills", skills_icon, "Agent skills for daily work",
                ("PR Critic has a fresh agent review every", "pull request and score it out of ten."),
                "Claude Code, Codex, Cursor", True),
-    # From the university, each under the name of its repository
+    # From the university. The names are short ones, and the README links each to its repository.
     "phishing-detection": ("Phishing Detection", hook_icon, "Machine learning, Python",
                            ("Eight classifiers on 11,055 websites",), "", True),
     "vertex-cover": ("Vertex Cover", graph_icon, "Algorithms, C++17", ("Proven within twice the optimum",), "", True),

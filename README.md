@@ -27,14 +27,14 @@ I'm Furkan Reha Tutas, a senior full stack engineer who takes AI products from M
   </picture>
 </p>
 
-<p id="at-swarm-network">
+<h3 id="at-swarm-network">
   <picture>
     <source media="(max-width: 640px)" srcset=".github/assets/section-swarm-narrow.svg">
     <img src=".github/assets/section-swarm-wide.svg" width="100%" alt="At Swarm Network">
   </picture>
-</p>
+</h3>
 
-I design, build and run Swarm's AI products, from the architecture to the billing. I own 43 and SWEEP end to end, and I built Eclipse FM end to end. A red arrow opens the product or its docs.
+I design, build and run Swarm's AI products, from the architecture to the billing. I own 43 and SWEEP end to end, and I built Eclipse FM end to end. A red arrow opens the product, its docs or its pull request.
 
 <p>
   <picture><source media="(max-width: 640px)" srcset=".github/assets/tile-43-narrow.svg"><img src=".github/assets/tile-43-wide.svg" alt="43, an AI prediction platform. 24 AI forecasters, with evidence for every call. From prototype to billable SaaS. Next.js, TypeScript, PostgreSQL, Python."></picture><!--
@@ -45,12 +45,12 @@ I design, build and run Swarm's AI products, from the architecture to the billin
   --><a href="https://docs.tryvault.xyz"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-vault-sdk-narrow.svg"><img src=".github/assets/tile-vault-sdk-wide.svg" alt="Vault SDK, a secrets manager for AI agents. I own its developer experience: 50+ pages of docs, the agent skill, the npm release."></picture></a>
 </p>
 
-<p id="on-my-own">
+<h3 id="on-my-own">
   <picture>
     <source media="(max-width: 640px)" srcset=".github/assets/section-own-narrow.svg">
     <img src=".github/assets/section-own-wide.svg" width="100%" alt="On My Own">
   </picture>
-</p>
+</h3>
 
 <p>
   <a href="https://4fans.club">
@@ -68,24 +68,24 @@ I design, build and run Swarm's AI products, from the architecture to the billin
   --><a href="https://github.com/specialone0007/skills"><picture><source media="(max-width: 640px)" srcset=".github/assets/tile-skills-narrow.svg"><img src=".github/assets/tile-skills-wide.svg" alt="Skills, agent skills for daily work. PR Critic has a fresh agent review every pull request and score it out of ten. Claude Code, Codex, Cursor."></picture></a>
 </p>
 
-<p id="before-swarm">
+<h3 id="before-swarm">
   <picture>
     <source media="(max-width: 640px)" srcset=".github/assets/section-before-narrow.svg">
     <img src=".github/assets/section-before-wide.svg" width="100%" alt="Before Swarm">
   </picture>
-</p>
+</h3>
 
 - **AgentXYZ**, Backend Engineer (AI Agents). I built the backend that 28 AI agents ran on, covering eight blockchains, Telegram and X. The product won an AI agent hackathon against 130+ teams, raised $625K and reached 11,000+ beta users.
 - **CodeCraft Group / DVerse**, Lead Solutions Architect. I led software architecture across 20+ launches at a firm whose clients have raised $120M+, from the system design to the smart contract audits.
 - **Seedify**, Software Engineer (Tokenomics Tooling). I built the simulation engine behind the incubation program of one of the largest launchpads for Web3 gaming and AI. 20+ projects were designed and tested on it before they went to market.
 - **Sabancı University**, Teaching Assistant. I graduated first in Computer Science and second in the whole Faculty of Engineering, with a GPA of 3.99/4.00. I taught C++, Data Structures, Algorithms and AI for six years.
 
-<p id="research-and-algorithms">
+<h3 id="research-and-algorithms">
   <picture>
     <source media="(max-width: 640px)" srcset=".github/assets/section-research-narrow.svg">
     <img src=".github/assets/section-research-wide.svg" width="100%" alt="Research and Algorithms">
   </picture>
-</p>
+</h3>
 
 I co-authored a paper on classifying 11 tumor types from genome data that stays encrypted the whole time. We built it for iDASH 2020, an international competition with teams from Samsung, Alibaba and Seoul National University.
 
