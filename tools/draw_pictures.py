@@ -39,7 +39,7 @@ def header() -> Pair:
 
 # A number, the words under it, and the shorter ones for a phone.
 PROOF = (("$10M+", "license sale whose prize", "draws run on my engine", "license sale, draws run by my engine"),
-         ("42,000+", "stars on GitHub\u2019s collection", "that has two of my skills", "stars on a collection with my skills"),
+         ("4,900+", "automated tests on 4Fans,", "which I built alone", "tests on 4Fans, which I built alone"),
          ("17,000+", "downloads of subtitles made", "with my open-source plugin", "downloads of my plugin\u2019s subtitles"),
          ("11,000+", "beta users on AgentXYZ,", "whose backend I built", "beta users on a backend I built"),
          ("20+", "client launches where I led", "the software architecture", "launches where I led architecture"),

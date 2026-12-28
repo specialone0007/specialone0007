@@ -16,7 +16,7 @@ I'm Furkan Reha Tutas, a senior full stack engineer who takes AI products from M
 <p>
   <picture>
     <source media="(max-width: 640px)" srcset=".github/assets/in-numbers-narrow.svg">
-    <img src=".github/assets/in-numbers-wide.svg" width="100%" alt="My Work in Numbers: $10M+ license sale whose prize draws run on my engine. 42,000+ stars on GitHub's collection that has two of my skills. 17,000+ downloads of subtitles made with my open-source plugin. 11,000+ beta users on AgentXYZ, whose backend I built. 20+ client launches where I led the software architecture. #1 in Computer Science at Sabancı, with a 3.99 GPA.">
+    <img src=".github/assets/in-numbers-wide.svg" width="100%" alt="My Work in Numbers: $10M+ license sale whose prize draws run on my engine. 4,900+ automated tests on 4Fans, which I built alone. 17,000+ downloads of subtitles made with my open-source plugin. 11,000+ beta users on AgentXYZ, whose backend I built. 20+ client launches where I led the software architecture. #1 in Computer Science at Sabancı, with a 3.99 GPA.">
   </picture>
 </p>
 
